@@ -1,0 +1,281 @@
+/* Shared scaffolding of the case study pages: reading progress, chapter rail,
+   hero, chapter heads and the closing panel. Colours come from the
+   [data-page] tokens in global.css. */
+/* ── Reading progress + chapter rail ────────────────────────────── */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-progress);
+  height: 3px;
+  background: var(--grad-ink);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+.rail {
+  position: fixed;
+  left: clamp(12px, 1.4vw, 28px);
+  top: 50%;
+  z-index: var(--z-rail);
+  transform: translateY(-50%);
+  display: none;
+}
+.rail ol {
+  display: grid;
+  gap: 2px;
+}
+.rail a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 10px 0 4px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  transition: color var(--dur-fast) ease;
+}
+.rail__no {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--bg);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+.rail__name {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+  white-space: nowrap;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-1);
+}
+.rail a:hover .rail__name,
+.rail a:focus-visible .rail__name {
+  opacity: 1;
+  transform: none;
+}
+.rail a[aria-current] .rail__no {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+@media (min-width: 1380px) {
+  .rail {
+    display: block;
+  }
+}
+
+/* ── Hero ───────────────────────────────────────────────────────── */
+.c-hero {
+  position: relative;
+  padding-top: clamp(108px, 13vh, 140px);
+  isolation: isolate;
+}
+.c-hero__wash {
+  position: absolute;
+  inset: 0 0 20% 0;
+  z-index: -1;
+  background: var(--case-wash);
+  filter: blur(20px);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  transition: color var(--dur-fast) ease;
+}
+.back:hover {
+  color: var(--ink);
+}
+.back svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+.back:hover svg {
+  transform: translateX(-4px);
+}
+.c-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  margin-top: clamp(16px, 3vw, 36px);
+}
+.c-hero__copy {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+.c-logo {
+  padding: 12px 20px;
+  border-radius: 18px;
+  background: #fffbf5;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+.c-logo img {
+  width: clamp(150px, 16vw, 236px);
+}
+.c-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.c-stage {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--case-stage);
+  box-shadow: var(--shadow-2);
+  aspect-ratio: 4 / 3;
+}
+.c-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.c-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: clamp(32px, 4.4vw, 56px);
+  border-block: 1px solid var(--line);
+}
+.c-meta > div {
+  padding: 22px clamp(12px, 2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+.c-meta > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.c-meta dt,
+.label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.c-meta dd {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-stretch: 92%;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+/* ── Chapter scaffolding ────────────────────────────────────────── */
+.chapter__head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: clamp(24px, 3.4vw, 40px);
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--line);
+}
+.chapter__no {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.sub {
+  display: grid;
+  gap: 12px;
+  margin: clamp(36px, 4.6vw, 60px) 0 clamp(18px, 2.4vw, 28px);
+}
+.label {
+  margin-bottom: 18px;
+}
+.ticks {
+  display: grid;
+  gap: 10px;
+  color: var(--ink-muted);
+}
+.ticks li {
+  position: relative;
+  padding-left: 24px;
+  text-wrap: pretty;
+}
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--grad-ink);
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-top: clamp(32px, 4.4vw, 56px);
+  padding: clamp(28px, 4.4vw, 56px);
+  border-radius: var(--r-xl);
+  background: var(--case-panel);
+  color: #fff;
+  box-shadow: var(--shadow-2);
+}
+.next p {
+  margin-top: 8px;
+  color: var(--case-panel-muted);
+}
+.next__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn.next__btn {
+  background: #fff;
+  color: var(--case-panel-ink);
+}
+.btn.next__ghost {
+  border: 1.5px solid rgb(255 255 255 / 0.45);
+  color: #fff;
+}
+.btn.next__ghost:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.next :focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 900px) {
+  .c-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .c-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .c-meta > div:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .c-meta > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}

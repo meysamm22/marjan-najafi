@@ -70,12 +70,39 @@
   --z-grain: 1000;
 }
 
-/* The case study borrows Tebeto's blue for its accents. */
+/* Each case study borrows its product's colours for the accents. */
 [data-page='tebeto'] {
   --accent: #2f49c4;
   --accent-soft: rgb(47 73 196 / 0.1);
   --grad: linear-gradient(110deg, #a9c4f2, #7c8fe0 45%, #3f58d4);
   --grad-ink: linear-gradient(100deg, #6a4fb3, #3f58d4 55%, #2643b8);
+  --case-wash:
+    radial-gradient(46% 60% at 86% 22%, rgb(124 143 224 / 0.42), transparent 70%),
+    radial-gradient(36% 50% at 58% 4%, rgb(169 196 242 / 0.5), transparent 70%),
+    radial-gradient(30% 46% at 6% 60%, rgb(157 181 160 / 0.32), transparent 70%);
+  --case-stage: linear-gradient(160deg, #f6f8fc, #d3e2f6);
+  --case-panel: linear-gradient(165deg, #1c4fe0, #12297f);
+  --case-panel-ink: #12297f;
+  --case-panel-muted: #d5e0ff;
+}
+
+/* Planklar: violet and lime, one step calmer than the app itself. */
+[data-page='planklar'] {
+  --accent: #4c35c4;
+  --accent-soft: rgb(76 53 196 / 0.1);
+  --lime: #d4f55a;
+  --lime-ink: #14121f;
+  --grad: linear-gradient(110deg, #d9ea8c, #a99cf0 48%, #5b43d6);
+  --grad-ink: linear-gradient(100deg, #8a4fae, #5b3fd0 52%, #3f2ab4);
+  --grad-on-dusk: linear-gradient(100deg, #d4f55a, #cfc6ff 70%);
+  --case-wash:
+    radial-gradient(46% 60% at 88% 20%, rgb(142 122 224 / 0.42), transparent 70%),
+    radial-gradient(34% 48% at 56% 2%, rgb(212 232 140 / 0.5), transparent 70%),
+    radial-gradient(30% 46% at 4% 60%, rgb(201 160 190 / 0.3), transparent 70%);
+  --case-stage: linear-gradient(155deg, #5a44d6, #37249f);
+  --case-panel: linear-gradient(165deg, #4b36c9, #2a1b7a);
+  --case-panel-ink: #2a1b7a;
+  --case-panel-muted: #ddd7ff;
 }
 
 /* ------------------------------------------------------------------ reset */

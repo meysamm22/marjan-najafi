@@ -1,10 +1,10 @@
 ---
-import { type Lang, languages, localePath, useT } from '../i18n';
+import { type Lang, type Route, languages, localePath, useT } from '../i18n';
 import { profile } from '../data/profile';
 
 interface Props {
   lang: Lang;
-  route: '' | 'tebeto';
+  route: Route;
 }
 
 const { lang, route } = Astro.props;
@@ -16,7 +16,7 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
 
 const links = [
   { href: section('about'), label: t.nav.about, spy: 'about' },
-  { href: localePath(lang, 'tebeto'), label: t.nav.work, current: !onHome },
+  { href: section('work'), label: t.nav.work, spy: 'work', current: !onHome },
   { href: section('experience'), label: t.nav.experience, spy: 'experience' },
   { href: section('skills'), label: t.nav.skills, spy: 'skills' },
 ];
@@ -32,7 +32,7 @@ const links = [
     <nav class="nav" id="site-nav" aria-label={t.nav.primary} data-nav>
       {
         links.map((l) => (
-          <a href={l.href} data-spy={l.spy} aria-current={l.current ? 'page' : undefined}>
+          <a href={l.href} data-spy={onHome ? l.spy : undefined} aria-current={l.current ? 'true' : undefined}>
             {l.label}
           </a>
         ))

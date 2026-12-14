@@ -3,11 +3,13 @@
     "homeTitle": "Marjan Najafi — UI/UX Designer in Frankfurt",
     "homeDescription": "Portfolio and CV of Marjan Najafi Dehkordi, a UI/UX designer in Frankfurt am Main with a Master's degree in Computer Science.",
     "caseTitle": "Tebeto — Doctor appointment app · Case study",
-    "caseDescription": "An end-to-end UI/UX case study: research, personas, user flows, wireframes, hi-fi design and a design system for a doctor appointment app."
+    "caseDescription": "An end-to-end UI/UX case study: research, personas, user flows, wireframes, hi-fi design and a design system for a doctor appointment app.",
+    "planklarTitle": "Planklar — Shift swap app · Case study",
+    "planklarDescription": "A UX/UI case study: interviews, personas, flows, usability tests and hi-fi design for a shift swap and planning app for supermarket staff and store managers."
   },
   "nav": {
     "about": "About",
-    "work": "Case study",
+    "work": "Work",
     "experience": "Experience",
     "skills": "Skills",
     "home": "Home",
@@ -25,7 +27,7 @@
       "into *calm, clear* interfaces."
     ],
     "lead": "A UI/UX designer with a Master's degree in Computer Science. I pair user research with analytical thinking and a QA-trained eye for detail to design digital products people understand at first glance.",
-    "ctaPrimary": "Read the case study",
+    "ctaPrimary": "See the case studies",
     "scroll": "Scroll",
     "portraitAlt": "Portrait of Marjan Najafi Dehkordi",
     "badge": "UI/UX Design · User Research · Prototyping · Design Systems · ",
@@ -108,33 +110,63 @@
   },
   "work": {
     "kicker": "Selected work",
-    "title": "One project, told *in full.*",
-    "lead": "No wall of thumbnails here. Just a single product, taken from the first user interview to the final prototype.",
-    "name": "Tebeto",
-    "tagline": "Doctor appointment app",
-    "summary": "A medical booking platform that brings a whole family's appointments into one place, with smart waiting lists, a chatbot that helps choose the right doctor, digital document upload and gamified reminders.",
-    "tags": [
-      "UX Research",
-      "UI Design",
-      "Design System",
-      "Prototyping"
-    ],
-    "facts": [
-      {
-        "label": "Duration",
-        "value": "7 weeks"
-      },
-      {
-        "label": "Platform",
-        "value": "Android"
-      },
-      {
-        "label": "Setup",
-        "value": "Team project"
-      }
-    ],
+    "title": "Two products, *told in full.*",
+    "lead": "No wall of thumbnails here. Just two products, each taken from the first user interview to a tested prototype.",
     "cta": "Open the case study",
-    "imageAlt": "Collage of Tebeto app screens: home, family members, bookings and doctor profile"
+    "projects": {
+      "planklar": {
+        "name": "Planklar",
+        "tagline": "Shift swap and planning app",
+        "summary": "Supermarket staff find cover for a shift in a few taps, the app checks German work rules, and the store manager confirms with one click. Designed from 8 interviews for two devices: phone and desktop.",
+        "tags": [
+          "User Interviews",
+          "UX/UI Design",
+          "Usability Testing",
+          "Design System"
+        ],
+        "facts": [
+          {
+            "label": "Duration",
+            "value": "Nov – Dec 2026"
+          },
+          {
+            "label": "Platform",
+            "value": "Mobile & desktop"
+          },
+          {
+            "label": "Setup",
+            "value": "Solo project"
+          }
+        ],
+        "imageAlt": "Planklar start screen on a phone in front of the manager tool on a desktop"
+      },
+      "tebeto": {
+        "name": "Tebeto",
+        "tagline": "Doctor appointment app",
+        "summary": "A medical booking platform that brings a whole family's appointments into one place, with smart waiting lists, a chatbot that helps choose the right doctor, digital document upload and gamified reminders.",
+        "tags": [
+          "UX Research",
+          "UI Design",
+          "Design System",
+          "Prototyping"
+        ],
+        "facts": [
+          {
+            "label": "Duration",
+            "value": "7 weeks"
+          },
+          {
+            "label": "Platform",
+            "value": "Android"
+          },
+          {
+            "label": "Setup",
+            "value": "Team project"
+          }
+        ],
+        "imageAlt": "Collage of Tebeto app screens: home, family members, bookings and doctor profile"
+      }
+    }
   },
   "experience": {
     "kicker": "Experience",
@@ -623,6 +655,602 @@
       "splashAlt": "Tebeto splash screen with logo on a blue gradient",
       "nextTitle": "Want to see it move?",
       "nextLead": "Explore every screen and interaction in the Figma file."
+    },
+    "fileCta": "See the Figma file",
+    "nextCase": "Next case study"
+  },
+  "planklar": {
+    "eyebrow": "UX/UI Case study · November to December 2026",
+    "title": "Shift swaps as easy as WhatsApp, *and safe for the store.*",
+    "lead": "A mobile app for supermarket staff and a desktop tool for store managers. Staff find cover in a few taps, the app checks German work rules, and the manager confirms with one click.",
+    "heroAlt": "Three Planklar app screens: the start screen, an open shift with checked rules, and a confirmed swap",
+    "protoCta": "Try the prototype",
+    "fileCta": "See the Figma file",
+    "newTab": "opens in a new tab",
+    "meta": [
+      {
+        "label": "My role",
+        "value": "Solo UX/UI designer, from research to handoff"
+      },
+      {
+        "label": "Timeline",
+        "value": "Nov – Dec 2026"
+      },
+      {
+        "label": "Users",
+        "value": "Supermarket staff and store managers"
+      },
+      {
+        "label": "Tools",
+        "value": "Figma, FigJam, Notion, Claude (AI) as assistant"
+      }
+    ],
+    "stats": [
+      {
+        "value": "8",
+        "label": "interviews with staff and managers"
+      },
+      {
+        "value": "54",
+        "label": "observations in 9 themes"
+      },
+      {
+        "value": "3",
+        "label": "test stages, and each one changed the design"
+      },
+      {
+        "value": "3",
+        "label": "personas on two devices, one rules engine"
+      }
+    ],
+    "chapters": [
+      "Problem",
+      "Research",
+      "Insights",
+      "Ideas & flow",
+      "Testing",
+      "Staff app",
+      "Manager tool",
+      "Rules engine",
+      "Design system",
+      "Results"
+    ],
+    "problem": {
+      "title": "A swap is agreed in minutes. Knowing it is final *takes days.*",
+      "lead": "When retail staff cannot work a shift, they must find a replacement themselves and then wait for the manager’s OK. None of the stores in my interviews used a planning app. The roster is a photo in a WhatsApp group.",
+      "today": [
+        {
+          "title": "Edeka",
+          "text": "The manager builds the roster in Excel and posts a photo in the WhatsApp group. Swaps are asked for in the same busy group."
+        },
+        {
+          "title": "Woolworth",
+          "text": "The manager writes the roster by hand, hangs it in the break room and sends a photo. Staff ask the manager directly."
+        },
+        {
+          "title": "Both",
+          "text": "After a swap, the photo does not change. People write their extra hours in a pocket calendar and check them against the payslip."
+        }
+      ],
+      "quotes": [
+        {
+          "text": "„Ich hab mich halt gefühlt wie so eine Bittstellerin.“",
+          "translation": "“I felt like someone begging for a favour.”",
+          "who": "P2, part-time cashier"
+        },
+        {
+          "text": "„Ich sehe ganz klar: jetzt ist fest. Nicht so ‚vielleicht‘.“",
+          "translation": "“I see clearly: now it is fixed. Not ‘maybe’.”",
+          "who": "P4, part-time cashier, on what she wants"
+        },
+        {
+          "text": "„Wenn’s einfacher wird, rutschen sonst noch mehr Einsprünge zu denen, die eh nie nein sagen.“",
+          "translation": "“If it gets easier, even more extra shifts go to the people who never say no.”",
+          "who": "P8, store manager"
+        }
+      ]
+    },
+    "research": {
+      "title": "Eight interviews, *two supermarket chains*",
+      "lead": "Semi-structured interviews in German, 30 to 40 minutes each, in Frankfurt am Main: 4 at Edeka and 4 at Woolworth. Full-time, part-time, Minijob and working-student staff, plus 2 store managers. I also looked at 4 planning apps (Papershift, Aplano, Ordio, Quinyx). Most have a swap feature, but none of the stores used one.",
+      "facts": [
+        {
+          "value": "9 h",
+          "text": "P2 waited overnight for the manager’s OK and slept badly."
+        },
+        {
+          "value": "15 min",
+          "text": "P8 needs this long to check one swap by hand. She wants 1 minute."
+        },
+        {
+          "value": "26 h",
+          "text": "P5 worked this much in one week as a student. The limit is 20. HR found it two weeks later."
+        },
+        {
+          "value": "5",
+          "text": "channels bring P7 between 6 and 12 swap requests a week."
+        }
+      ],
+      "mapTitle": "Affinity map",
+      "mapLead": "54 observations, grouped into 9 themes. Each square is one sticky note.",
+      "mapLink": "Read every note on the FigJam board",
+      "legend": {
+        "staff": "Staff",
+        "manager": "Managers",
+        "note": "Interviewer notes"
+      },
+      "themes": [
+        "The roster does not show the real plan",
+        "Waiting for “official”",
+        "Only the manager knows the rules",
+        "Limits are found too late",
+        "Always the same people",
+        "Asking has a social price",
+        "Too many channels, too much noise",
+        "No system, only a photo in WhatsApp",
+        "What managers need"
+      ]
+    },
+    "insights": {
+      "title": "Seven insights, *seven questions*",
+      "statement": "Retail staff need a simple way to **tell their unavailable days, find cover and know when a swap is final**, because today all of it runs through a WhatsApp photo and one manager who checks every rule by hand.",
+      "hmw": "How might we",
+      "items": [
+        {
+          "title": "A swap is agreed, but the roster does not show it",
+          "question": "make a swap final and visible for everyone as soon as it is agreed?"
+        },
+        {
+          "title": "Only the manager knows the rules",
+          "question": "check the rules automatically, so the manager only decides when there is a problem?"
+        },
+        {
+          "title": "The employer must check the limits, but nobody does it in time",
+          "question": "check rest time and hour limits before a swap is final?"
+        },
+        {
+          "title": "The same few people cover, and sometimes nobody comes",
+          "question": "find cover quickly and share extra shifts more fairly?"
+        },
+        {
+          "title": "Asking for a swap feels like asking for a favour",
+          "question": "let people ask for cover without feeling that they beg?"
+        },
+        {
+          "title": "People like WhatsApp, but it is noisy and not for everyone",
+          "question": "keep the ease of WhatsApp, without the noise and without sharing phone numbers?"
+        },
+        {
+          "title": "Unavailable days are collected by hand, again and again",
+          "question": "collect everyone’s unavailable days in one place, before the roster is made?"
+        }
+      ],
+      "personasTitle": "Three people, three jobs *in the same swap*",
+      "personasLead": "Proto-personas built from interview patterns, not from single people.",
+      "personas": [
+        {
+          "name": "Sandra",
+          "job": "asks for cover",
+          "role": "Part-time cashier, 25 hours, key holder",
+          "basis": "Based on P2, P4",
+          "items": [
+            "Wants to swap without stress or begging",
+            "Needs to know clearly when the swap is final",
+            "Until then, the shift is still hers"
+          ]
+        },
+        {
+          "name": "Jonas",
+          "job": "takes the shift",
+          "role": "Working student, 12-hour contract, legal limit 20 hours",
+          "basis": "Based on P3, P5, P6",
+          "items": [
+            "Wants extra shifts and extra money",
+            "Must not break his student hour limit by mistake",
+            "Does not want to say no to anyone"
+          ]
+        },
+        {
+          "name": "Katrin",
+          "job": "approves and plans",
+          "role": "Store manager, Edeka",
+          "basis": "Based on P7, P8",
+          "items": [
+            "Wants to check a swap in 1 minute, not 15",
+            "All requests in one place, the roster updates itself",
+            "After one month, no more work than Excel"
+          ]
+        }
+      ]
+    },
+    "ideas": {
+      "title": "24 ideas, one MVP, *two flows*",
+      "lead": "I wrote ideas for the questions and placed them on an impact and effort matrix. The rule check was a big bet, but without it the app would not save the manager any work, so it went into the MVP.",
+      "scope": [
+        {
+          "tag": "Flow 1",
+          "title": "Before the roster",
+          "text": "Staff mark the days they cannot work (“Wunschfrei”). The manager sees them all in one place while planning."
+        },
+        {
+          "tag": "Flow 2",
+          "title": "After the roster",
+          "text": "Staff ask the team for cover. Only people who are free and allowed see it. The app checks the rules, the manager confirms."
+        },
+        {
+          "tag": "Vision",
+          "title": "An AI draft roster",
+          "text": "Today the app only fills empty places with rule-based suggestions, and the manager accepts each one."
+        }
+      ],
+      "matrixTitle": "Impact and effort matrix",
+      "quadrants": [
+        {
+          "name": "Quick wins",
+          "axis": "High impact · low effort",
+          "items": [
+            "Swap status",
+            "Alert if nobody answers",
+            "Link and code, no password",
+            "Message when final",
+            "Rest time warning",
+            "No phone numbers shared",
+            "One-tap request text",
+            "Say no with one tap",
+            "Only relevant messages",
+            "Unavailable days in one place"
+          ]
+        },
+        {
+          "name": "Big bets",
+          "axis": "High impact · high effort",
+          "items": [
+            "Instant rule check",
+            "Only free and allowed people",
+            "Roster updates itself",
+            "Profile per person",
+            "Clean swap: inform only",
+            "Remaining hours or money",
+            "Extra shifts per person",
+            "Rules set up once",
+            "Live roster link"
+          ]
+        },
+        {
+          "name": "Nice to have",
+          "axis": "Low impact · low effort",
+          "items": [
+            "“I want extra shifts” days",
+            "Request to the team"
+          ]
+        },
+        {
+          "name": "Avoid for now",
+          "axis": "Low impact · high effort",
+          "items": [
+            "Limit warning to manager",
+            "Monthly hours overview",
+            "WhatsApp bot"
+          ]
+        }
+      ],
+      "flowTitle": "Flow 2: one swap, *from “I can’t” to “confirmed”*",
+      "lanes": {
+        "sandra": "Sandra",
+        "app": "App",
+        "jonas": "Jonas",
+        "katrin": "Katrin"
+      },
+      "flow": [
+        {
+          "lane": "sandra",
+          "text": "Opens her shift and looks for cover"
+        },
+        {
+          "lane": "app",
+          "text": "Finds everyone who is free and allowed"
+        },
+        {
+          "lane": "sandra",
+          "text": "Sends the request and sees the deadline"
+        },
+        {
+          "lane": "jonas",
+          "text": "Sees the open shift and taps “I can”"
+        },
+        {
+          "lane": "app",
+          "text": "Checks the rules again and holds the shift"
+        },
+        {
+          "lane": "katrin",
+          "text": "Confirms or rejects with one click"
+        },
+        {
+          "lane": "app",
+          "text": "Updates the roster and tells both"
+        }
+      ],
+      "flowNote": "If nobody says yes by the deadline, the app tells Katrin. She sees who is free and allowed, and asks someone directly.",
+      "flowLink": "See the full flow with edge cases in FigJam"
+    },
+    "testing": {
+      "title": "Every test round *changed the design*",
+      "lead": "I tested with real staff at every stage. Most findings were small words and missing links, but some changed the structure of the app.",
+      "rounds": [
+        {
+          "name": "Lo-fi test",
+          "text": "5 staff, think-aloud. Login was unclear, today’s shift was missing, and people could not block only a morning.",
+          "count": "5",
+          "unit": "problems",
+          "value": 5
+        },
+        {
+          "name": "First hi-fi test",
+          "text": "1 participant. Requests and their status were hard to find, a manager could not reassign a shift, and “Extra” hours were unclear.",
+          "count": "8",
+          "unit": "problems",
+          "value": 8
+        },
+        {
+          "name": "Hi-fi rounds",
+          "text": "3 participants in short rounds. No store manager was available, so a person with strong product experience walked the manager flows in that role. Found: the name “Meine Tage”, week numbers, and no way to plan staffing per shift.",
+          "count": "16",
+          "unit": "problems",
+          "value": 16
+        },
+        {
+          "name": "Expert walkthrough",
+          "text": "The whole prototype as Sandra, Jonas and Katrin, with every number checked against one roster.",
+          "count": "~25",
+          "unit": "fixes",
+          "value": 25
+        }
+      ],
+      "exampleTitle": "One page, *three versions*",
+      "exampleLead": "The page where staff mark their unavailable days changed the most.",
+      "versions": [
+        {
+          "tag": "Lo-fi",
+          "text": "People could not block only a morning or only an evening.",
+          "alt": "Lo-fi wireframe of “Meine Tage” with day tiles and a send button"
+        },
+        {
+          "tag": "First hi-fi",
+          "text": "Better, but “Meine Tage” (my days) means “my period” in spoken German, and nobody understood week numbers like “Woche 51”.",
+          "alt": "First hi-fi version of “Meine Tage” with a week number and a day list"
+        },
+        {
+          "tag": "Final",
+          "text": "No extra tab. “Wunschfrei” lives inside the roster calendar, with dates instead of week numbers, options per shift and “Jeden Mittwoch” for repeating days.",
+          "alt": "Final “Wunschfrei” sheet inside the roster calendar with options per shift"
+        }
+      ]
+    },
+    "staff": {
+      "title": "Cover in *three taps*",
+      "lead": "The staff app is for the phone in the pocket: short breaks, one hand, simple German.",
+      "galleryLabel": "App screens, scroll horizontally on small displays",
+      "askTitle": "Sandra asks for cover",
+      "ask": [
+        {
+          "title": "One step of friction",
+          "text": "There is no “I can’t work” button on the start screen. She taps her shift, and the swap sits in a short sheet, so nobody gives a shift away by accident.",
+          "alt": "Action sheet for a shift with the button “Vertretung suchen”"
+        },
+        {
+          "title": "No begging",
+          "text": "The request goes to everyone who is free and allowed. She does not have to ask anyone in person, and the deadline is shown.",
+          "alt": "Confirm sheet with the deadline and the button “Anfrage senden”"
+        },
+        {
+          "title": "Clear waiting",
+          "text": "Three steps, and where she is now. The shift stays hers until Katrin confirms.",
+          "alt": "Request status with three steps, the second one active"
+        },
+        {
+          "title": "Final, for real",
+          "text": "One clear state: confirmed by Katrin, roster updated, nothing more to do.",
+          "alt": "Confirmation screen: Jonas takes your shift"
+        }
+      ],
+      "takeTitle": "Jonas sees why a shift fits him",
+      "take": [
+        {
+          "title": "Outside the app",
+          "text": "A Live Activity shows the running shift on the lock screen, without any coworker names.",
+          "alt": "Lock screen with a Live Activity for the running shift"
+        },
+        {
+          "title": "Rules, already checked",
+          "text": "Department, free time, rest time and his student limit. The one warning is part of the same list.",
+          "alt": "Open shift with four checked rules and one warning"
+        },
+        {
+          "title": "Roster without a photo",
+          "text": "Who works when, with swaps marked. It updates itself after every confirmed swap.",
+          "alt": "Roster day view with a swapped shift marked"
+        },
+        {
+          "title": "Hours you can check",
+          "text": "Plan plus extra equals the total, with a PDF for the payslip check.",
+          "alt": "Hours and history for one month"
+        }
+      ]
+    },
+    "manager": {
+      "title": "Katrin decides only *where there is a problem*",
+      "lead": "The manager tool runs on the office computer. It puts warnings first and keeps every decision with her.",
+      "scrollHint": "Swipe sideways to see the whole screen",
+      "screens": [
+        {
+          "title": "Decide",
+          "text": "Swaps with a warning come first, with the reason in one sentence. Clean swaps are grouped and confirmed with one click.",
+          "alt": "Decision page with two open cases and three swaps without a warning"
+        },
+        {
+          "title": "Plan by shift, not by cell",
+          "text": "Each shift shows how many people it needs and how many it has: “2 von 3 · 1 fehlt”. Staffing needs are set once per department and day.",
+          "alt": "Weekly planning view by shift, with free places marked"
+        },
+        {
+          "title": "Who can fill the gap?",
+          "text": "Available people first, then people with a warning, then people who cannot, each with the reason. The best choice is marked.",
+          "alt": "Side panel with people who can fill a free place"
+        },
+        {
+          "title": "Suggestions, not autopilot",
+          "text": "“Automatisch füllen” proposes people for empty places as dashed suggestions. Katrin checks them and accepts them herself.",
+          "alt": "Weekly view by person with dashed suggestions"
+        },
+        {
+          "title": "History for payroll",
+          "text": "Every change with time and person, and an export for the payroll office.",
+          "alt": "History of all roster changes"
+        }
+      ]
+    },
+    "rules": {
+      "title": "Labour law *as design material*",
+      "lead": "Only the manager knew the rules, and she checked them by hand. In Planklar the app checks them before anyone sees a request. People never see a rule they did not break, only the result: “passt für dich” (fits you).",
+      "items": [
+        {
+          "value": "11 h",
+          "text": "Rest time between two shifts (§ 5 ArbZG). If the gap after a late shift is shorter, the early shift is not offered."
+        },
+        {
+          "value": "10 h",
+          "text": "Maximum per day. Nobody gets an early and a late shift on the same day."
+        },
+        {
+          "value": "20 h",
+          "text": "Weekly limit for working students during the semester. Jonas sees it before he says yes."
+        },
+        {
+          "value": "43 h",
+          "text": "Minijob limit per month, shown in hours, never in money, so it is easy to compare."
+        },
+        {
+          "value": "Under 18",
+          "text": "12 hours rest, no work after 20:00, at most 5 days a week. Lea can take a late shift on Monday only because it ends at 19:00."
+        },
+        {
+          "value": "Key holder",
+          "text": "The opening shift needs one person with a key. A swap that removes the only key holder is not offered."
+        }
+      ]
+    },
+    "system": {
+      "title": "“Plan” plus “klar”: *a plan that is clear*",
+      "lead": "The logo is a grid of shift cells with a tick inside. Violet stands for trust and action, lime for “done” and late shifts.",
+      "logoTitle": "Logo",
+      "logoNote": "A roster grid, 4 × 4 shifts. Four lime cells make the tick.",
+      "colorsTitle": "Colours",
+      "colors": {
+        "violet": "Violet",
+        "lime": "Lime",
+        "ink": "Ink",
+        "soft": "Soft"
+      },
+      "typeTitle": "Typeface",
+      "typeNote": "Lexend, because it was designed for easy reading.",
+      "darkTitle": "Light and dark",
+      "darkNote": "Both modes come from the same tokens.",
+      "lightAlt": "Start screen in light mode",
+      "darkAlt": "Start screen in dark mode",
+      "details": [
+        {
+          "title": "Accessibility",
+          "text": "WCAG 2.2 AA: all 13 colour pairs pass in light and dark. Touch targets are 44 px, and text works at 200%. Germany’s accessibility law (BFSG) has applied since 28 June 2025."
+        },
+        {
+          "title": "States",
+          "text": "Loading, offline, not sent, empty, and a new store with no plan yet."
+        },
+        {
+          "title": "Simple German",
+          "text": "A glossary and tone rules: “über Vertrag” instead of “Überstunden”, “Nicht geklappt” instead of “Abgelehnt”, times always as 7:00–13:00."
+        },
+        {
+          "title": "Handoff",
+          "text": "A dev page in Figma with flows, the rules engine, notification rules, edge cases, motion tokens and Dev Mode notes."
+        }
+      ]
+    },
+    "results": {
+      "title": "What is proven, *and what comes next*",
+      "lead": "Each test round found real problems, and all of them are fixed in the prototype. A final test with 3 to 5 new people comes next. One limit so far: the manager screens were tested by a product expert in the manager role, not by a real store manager. The final test will include one.",
+      "targetsTitle": "Targets for the final test",
+      "targets": [
+        {
+          "value": "80%+",
+          "text": "task success for “find cover for your shift”"
+        },
+        {
+          "value": "< 2 min",
+          "text": "for a full swap request"
+        },
+        {
+          "value": "SUS 75+",
+          "text": "and people say it is as easy as WhatsApp"
+        }
+      ],
+      "learnedTitle": "What I *learned*",
+      "learned": [
+        {
+          "title": "Words are design",
+          "text": "The biggest single fix was a name. “Meine Tage” looked fine on paper and meant something else in spoken German."
+        },
+        {
+          "title": "Easy can be unfair",
+          "text": "A manager warned that an easier swap sends even more shifts to people who never say no. So the request goes to the whole team, not to one person."
+        },
+        {
+          "title": "One source of truth",
+          "text": "A walk through the prototype as all three personas found about 25 small mismatches in hours and names. Now every screen follows one roster."
+        },
+        {
+          "title": "Friction can protect people",
+          "text": "Putting the swap one tap further away made it calmer, not harder. Nobody gives a shift away by accident."
+        }
+      ],
+      "exploreTitle": "See it for yourself",
+      "exploreLead": "Walk through the same swap from three sides, or look behind the scenes.",
+      "flows": [
+        {
+          "key": "sandra",
+          "title": "Sandra",
+          "text": "Find cover for a shift"
+        },
+        {
+          "key": "jonas",
+          "title": "Jonas",
+          "text": "Take an open shift"
+        },
+        {
+          "key": "katrin",
+          "title": "Katrin",
+          "text": "Decide and plan on the computer"
+        }
+      ],
+      "files": [
+        {
+          "key": "file",
+          "title": "Design file",
+          "text": "All hi-fi screens in Figma"
+        },
+        {
+          "key": "board",
+          "title": "Research board",
+          "text": "Interviews, insights and flows in FigJam"
+        },
+        {
+          "key": "handoff",
+          "title": "Handoff page",
+          "text": "Rules, edge cases and specs for developers"
+        }
+      ],
+      "disclaimer": "Planklar is a portfolio concept. Interviews and tests were done with real staff, and all participants are anonymous (P1 to P8)."
     }
   }
 }

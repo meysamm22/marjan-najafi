@@ -3,8 +3,48 @@ export const profile = {
   name: 'Marjan Najafi Dehkordi',
   shortName: 'Marjan Najafi',
   monogram: 'MN',
-  figmaUrl: 'https://www.figma.com/design/uhbUNrZsGehHWuPvrALoX5/Tebeto?node-id=110-11422',
 };
+
+// Figma links. Every file has to stay on "Anyone with the link can view".
+const proto = (key: string, name: string, node: string, page: string) =>
+  `https://www.figma.com/proto/${key}/${name}?node-id=${node}&starting-point-node-id=${node.replace('-', '%3A')}&page-id=${page.replace('-', '%3A')}&scaling=scale-down&hide-ui=1`;
+
+const TEBETO = 'uhbUNrZsGehHWuPvrALoX5';
+const PLANKLAR = 'c88SQQHWysxtg976cCxTjs';
+export const figma = {
+  tebeto: {
+    prototype: proto(TEBETO, 'Tebeto', '110-11422', '1-5'),
+    file: `https://www.figma.com/design/${TEBETO}/Tebeto?node-id=110-11422`,
+  },
+  planklar: {
+    sandra: proto(PLANKLAR, 'Planklar', '52-287', '52-286'),
+    jonas: proto(PLANKLAR, 'Planklar', '55-629', '52-286'),
+    katrin: proto(PLANKLAR, 'Planklar', '57-1030', '52-286'),
+    file: `https://www.figma.com/design/${PLANKLAR}/Planklar?node-id=52-286`,
+    handoff: `https://www.figma.com/design/${PLANKLAR}/Planklar?node-id=121-1746`,
+    board: 'https://www.figma.com/board/frIaCDLuvqMEejxLA69Hjo/Planklar',
+  },
+};
+
+// Planklar affinity map: sticky notes per theme, in the order of the lang files.
+export const affinity = [
+  { staff: 4, manager: 3, note: 0 },
+  { staff: 4, manager: 1, note: 0 },
+  { staff: 2, manager: 4, note: 0 },
+  { staff: 4, manager: 1, note: 0 },
+  { staff: 5, manager: 3, note: 0 },
+  { staff: 4, manager: 1, note: 0 },
+  { staff: 2, manager: 2, note: 0 },
+  { staff: 4, manager: 2, note: 2 },
+  { staff: 0, manager: 6, note: 0 },
+];
+
+export const planklarColors = [
+  { key: 'violet', hex: '#4B2FE0', ink: '#ffffff' },
+  { key: 'lime', hex: '#D4F55A', ink: '#14121f' },
+  { key: 'ink', hex: '#14121F', ink: '#ffffff' },
+  { key: 'soft', hex: '#F3F1FD', ink: '#14121f' },
+] as const;
 
 // Survey results (percent of respondents), in the order of the lang-file labels.
 export const survey = [

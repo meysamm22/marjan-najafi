@@ -15,8 +15,13 @@ export function useT(lang: Lang): Dict {
 /** Site base path without a trailing slash ('' at the root, '/repo' on GitHub Pages). */
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** Localised URL for a route key ('' = home, 'tebeto' = case study). */
-export function localePath(lang: Lang, route = ''): string {
+export const cases = ['planklar', 'tebeto'] as const;
+export type CaseId = (typeof cases)[number];
+/** '' is the home page, everything else a case study. */
+export type Route = '' | CaseId;
+
+/** Localised URL for a route key. */
+export function localePath(lang: Lang, route: Route = ''): string {
   const tail = route ? `${route}/` : '';
   return lang === defaultLang ? `${base}/${tail}` : `${base}/${lang}/${tail}`;
 }

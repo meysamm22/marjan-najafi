@@ -1,11 +1,11 @@
 ---
 import Icon from './Icon.astro';
-import { type Lang, localePath, useT } from '../i18n';
+import { type Lang, type Route, cases, localePath, useT } from '../i18n';
 import { profile } from '../data/profile';
 
 interface Props {
   lang: Lang;
-  route: '' | 'tebeto';
+  route: Route;
 }
 
 const { lang, route } = Astro.props;
@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
 
 const links = [
   { href: section('about'), label: t.nav.about },
-  { href: localePath(lang, 'tebeto'), label: t.nav.work },
+  ...cases.map((id) => ({ href: localePath(lang, id), label: t.work.projects[id].name })),
   { href: section('experience'), label: t.nav.experience },
   { href: section('skills'), label: t.nav.skills },
 ];

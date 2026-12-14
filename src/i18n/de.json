@@ -3,11 +3,13 @@
     "homeTitle": "Marjan Najafi — UI/UX Designerin in Frankfurt",
     "homeDescription": "Portfolio und Lebenslauf von Marjan Najafi Dehkordi, UI/UX Designerin in Frankfurt am Main mit Masterabschluss in Informatik.",
     "caseTitle": "Tebeto — App für Arzttermine · Case Study",
-    "caseDescription": "Eine End-to-End-UI/UX-Case-Study: Research, Personas, User Flows, Wireframes, High-Fidelity-Design und Design System für eine App zur Arztterminbuchung."
+    "caseDescription": "Eine End-to-End-UI/UX-Case-Study: Research, Personas, User Flows, Wireframes, High-Fidelity-Design und Design System für eine App zur Arztterminbuchung.",
+    "planklarTitle": "Planklar — App für Schichttausch · Case Study",
+    "planklarDescription": "Eine UX/UI Case Study: Interviews, Personas, Flows, Usability Tests und Hi-Fi-Design für eine App zum Schichttausch und zur Planung im Supermarkt."
   },
   "nav": {
     "about": "Über mich",
-    "work": "Case Study",
+    "work": "Projekte",
     "experience": "Erfahrung",
     "skills": "Skills",
     "home": "Start",
@@ -26,7 +28,7 @@
       "Interfaces."
     ],
     "lead": "UI/UX Designerin mit Masterabschluss in Informatik. Ich verbinde User Research mit analytischem Denken und einem QA-geschulten Blick fürs Detail – für digitale Produkte, die man auf den ersten Blick versteht.",
-    "ctaPrimary": "Zur Case Study",
+    "ctaPrimary": "Zu den Case Studies",
     "scroll": "Scrollen",
     "portraitAlt": "Porträt von Marjan Najafi Dehkordi",
     "badge": "UI/UX Design · User Research · Prototyping · Design Systems · ",
@@ -108,34 +110,64 @@
     ]
   },
   "work": {
-    "kicker": "Ausgewählte Arbeit",
-    "title": "Ein Projekt, *ganz erzählt.*",
-    "lead": "Keine Wand aus Vorschaubildern. Stattdessen ein einziges Produkt – vom ersten Nutzerinterview bis zum fertigen Prototyp.",
-    "name": "Tebeto",
-    "tagline": "App für Arzttermine",
-    "summary": "Eine Plattform zur medizinischen Terminbuchung, die die Termine der ganzen Familie an einem Ort bündelt – mit smarter Warteliste, einem Chatbot für die Wahl der richtigen Ärztin oder des richtigen Arztes, digitalem Dokumentenupload und spielerischen Erinnerungen.",
-    "tags": [
-      "UX Research",
-      "UI Design",
-      "Design System",
-      "Prototyping"
-    ],
-    "facts": [
-      {
-        "label": "Dauer",
-        "value": "7 Wochen"
-      },
-      {
-        "label": "Plattform",
-        "value": "Android"
-      },
-      {
-        "label": "Rahmen",
-        "value": "Teamprojekt"
-      }
-    ],
+    "kicker": "Ausgewählte Arbeiten",
+    "title": "Zwei Produkte, *ganz erzählt.*",
+    "lead": "Keine Wand aus Vorschaubildern. Stattdessen zwei Produkte, jeweils vom ersten Nutzerinterview bis zum getesteten Prototyp.",
     "cta": "Case Study öffnen",
-    "imageAlt": "Collage aus Tebeto-Screens: Startseite, Familienmitglieder, Buchungen und Arztprofil"
+    "projects": {
+      "planklar": {
+        "name": "Planklar",
+        "tagline": "App für Schichttausch und Planung",
+        "summary": "Mitarbeitende im Supermarkt finden mit wenigen Taps eine Vertretung, die App prüft die Arbeitszeitregeln, und die Filialleitung bestätigt mit einem Klick. Entwickelt aus 8 Interviews für zwei Geräte: Handy und Desktop.",
+        "tags": [
+          "Nutzerinterviews",
+          "UX/UI Design",
+          "Usability Testing",
+          "Design System"
+        ],
+        "facts": [
+          {
+            "label": "Zeitraum",
+            "value": "Nov. – Dez. 2026"
+          },
+          {
+            "label": "Plattform",
+            "value": "Mobil & Desktop"
+          },
+          {
+            "label": "Rahmen",
+            "value": "Einzelprojekt"
+          }
+        ],
+        "imageAlt": "Planklar-Startseite auf dem Handy vor dem Planungstool auf dem Desktop"
+      },
+      "tebeto": {
+        "name": "Tebeto",
+        "tagline": "App für Arzttermine",
+        "summary": "Eine Plattform zur medizinischen Terminbuchung, die die Termine der ganzen Familie an einem Ort bündelt – mit smarter Warteliste, einem Chatbot für die Wahl der richtigen Ärztin oder des richtigen Arztes, digitalem Dokumentenupload und spielerischen Erinnerungen.",
+        "tags": [
+          "UX Research",
+          "UI Design",
+          "Design System",
+          "Prototyping"
+        ],
+        "facts": [
+          {
+            "label": "Dauer",
+            "value": "7 Wochen"
+          },
+          {
+            "label": "Plattform",
+            "value": "Android"
+          },
+          {
+            "label": "Rahmen",
+            "value": "Teamprojekt"
+          }
+        ],
+        "imageAlt": "Collage aus Tebeto-Screens: Startseite, Familienmitglieder, Buchungen und Arztprofil"
+      }
+    }
   },
   "experience": {
     "kicker": "Erfahrung",
@@ -624,6 +656,602 @@
       "splashAlt": "Tebeto-Splash-Screen mit Logo auf blauem Verlauf",
       "nextTitle": "Lust, es in Bewegung zu sehen?",
       "nextLead": "Alle Screens und Interaktionen finden Sie in der Figma-Datei."
+    },
+    "fileCta": "Figma-Datei ansehen",
+    "nextCase": "Nächste Case Study"
+  },
+  "planklar": {
+    "eyebrow": "UX/UI Case Study · November bis Dezember 2026",
+    "title": "Schichten tauschen so einfach wie WhatsApp, *und sicher für den Markt.*",
+    "lead": "Eine App für Mitarbeitende im Supermarkt und ein Desktop-Tool für die Filialleitung. Das Team findet mit wenigen Taps eine Vertretung, die App prüft die Arbeitszeitregeln, und die Filialleitung bestätigt mit einem Klick.",
+    "heroAlt": "Drei Screens der Planklar-App: Startseite, offene Schicht mit geprüften Regeln und bestätigter Tausch",
+    "protoCta": "Prototyp ausprobieren",
+    "fileCta": "Figma-Datei ansehen",
+    "newTab": "öffnet in neuem Tab",
+    "meta": [
+      {
+        "label": "Meine Rolle",
+        "value": "UX/UI Designerin, allein von Research bis Handoff"
+      },
+      {
+        "label": "Zeitraum",
+        "value": "Nov. – Dez. 2026"
+      },
+      {
+        "label": "Zielgruppe",
+        "value": "Mitarbeitende und Filialleitungen im Supermarkt"
+      },
+      {
+        "label": "Tools",
+        "value": "Figma, FigJam, Notion, Claude (KI) als Assistenz"
+      }
+    ],
+    "stats": [
+      {
+        "value": "8",
+        "label": "Interviews mit Mitarbeitenden und Filialleitungen"
+      },
+      {
+        "value": "54",
+        "label": "Beobachtungen in 9 Themen"
+      },
+      {
+        "value": "3",
+        "label": "Testphasen, und jede hat das Design verändert"
+      },
+      {
+        "value": "3",
+        "label": "Personas auf zwei Geräten, eine Regelprüfung"
+      }
+    ],
+    "chapters": [
+      "Problem",
+      "Research",
+      "Erkenntnisse",
+      "Ideen & Flow",
+      "Testing",
+      "Team-App",
+      "Planungstool",
+      "Regelprüfung",
+      "Design System",
+      "Ergebnisse"
+    ],
+    "problem": {
+      "title": "Ein Tausch ist in Minuten abgemacht. Bis er fest ist, *dauert es Tage.*",
+      "lead": "Wer im Einzelhandel eine Schicht nicht arbeiten kann, muss selbst Ersatz finden und dann auf das OK der Filialleitung warten. Keiner der Märkte in meinen Interviews nutzte eine Planungs-App. Der Dienstplan ist ein Foto in einer WhatsApp-Gruppe.",
+      "today": [
+        {
+          "title": "Edeka",
+          "text": "Die Marktleitung erstellt den Dienstplan in Excel und postet ein Foto in die WhatsApp-Gruppe. Tauschanfragen laufen in derselben vollen Gruppe."
+        },
+        {
+          "title": "Woolworth",
+          "text": "Die Filialleitung schreibt den Dienstplan von Hand, hängt ihn im Pausenraum auf und verschickt ein Foto. Das Team fragt direkt bei ihr nach."
+        },
+        {
+          "title": "Beide",
+          "text": "Nach einem Tausch ändert sich das Foto nicht. Viele schreiben ihre Extrastunden in einen Taschenkalender und vergleichen sie mit der Lohnabrechnung."
+        }
+      ],
+      "quotes": [
+        {
+          "text": "„Ich hab mich halt gefühlt wie so eine Bittstellerin.“",
+          "translation": "",
+          "who": "P2, Kassiererin in Teilzeit"
+        },
+        {
+          "text": "„Ich sehe ganz klar: jetzt ist fest. Nicht so ‚vielleicht‘.“",
+          "translation": "",
+          "who": "P4, Kassiererin in Teilzeit, über ihren Wunsch"
+        },
+        {
+          "text": "„Wenn’s einfacher wird, rutschen sonst noch mehr Einsprünge zu denen, die eh nie nein sagen.“",
+          "translation": "",
+          "who": "P8, Filialleiterin"
+        }
+      ]
+    },
+    "research": {
+      "title": "Acht Interviews, *zwei Handelsketten*",
+      "lead": "Halbstrukturierte Interviews auf Deutsch, je 30 bis 40 Minuten, in Frankfurt am Main: 4 bei Edeka und 4 bei Woolworth. Vollzeit, Teilzeit, Minijob und Werkstudierende, dazu 2 Filialleitungen. Außerdem habe ich mir 4 Planungs-Apps angesehen (Papershift, Aplano, Ordio, Quinyx). Die meisten haben eine Tauschfunktion, aber keiner der Märkte nutzte eine.",
+      "facts": [
+        {
+          "value": "9 Std.",
+          "text": "wartete P2 über Nacht auf das OK der Filialleitung und schlief schlecht."
+        },
+        {
+          "value": "15 Min.",
+          "text": "braucht P8, um einen Tausch von Hand zu prüfen. Sie wünscht sich 1 Minute."
+        },
+        {
+          "value": "26 Std.",
+          "text": "arbeitete P5 als Student in einer Woche. Erlaubt sind 20. Die Personalabteilung merkte es zwei Wochen später."
+        },
+        {
+          "value": "5",
+          "text": "Kanäle bringen P7 jede Woche 6 bis 12 Tauschanfragen."
+        }
+      ],
+      "mapTitle": "Affinity Map",
+      "mapLead": "54 Beobachtungen, gruppiert in 9 Themen. Jedes Quadrat ist eine Notiz.",
+      "mapLink": "Alle Notizen auf dem FigJam-Board lesen",
+      "legend": {
+        "staff": "Mitarbeitende",
+        "manager": "Filialleitungen",
+        "note": "Eigene Notizen"
+      },
+      "themes": [
+        "Der Dienstplan zeigt nicht den echten Plan",
+        "Warten auf „offiziell“",
+        "Nur die Filialleitung kennt die Regeln",
+        "Grenzen fallen zu spät auf",
+        "Immer dieselben Personen",
+        "Fragen hat einen sozialen Preis",
+        "Zu viele Kanäle, zu viel Lärm",
+        "Kein System, nur ein Foto in WhatsApp",
+        "Was Filialleitungen brauchen"
+      ]
+    },
+    "insights": {
+      "title": "Sieben Erkenntnisse, *sieben Fragen*",
+      "statement": "Mitarbeitende im Einzelhandel brauchen einen einfachen Weg, **freie Tage zu melden, Vertretung zu finden und zu wissen, wann ein Tausch fest ist**. Denn heute läuft alles über ein WhatsApp-Foto und eine Person, die jede Regel von Hand prüft.",
+      "hmw": "Wie können wir",
+      "items": [
+        {
+          "title": "Ein Tausch ist abgemacht, aber der Dienstplan zeigt ihn nicht",
+          "question": "einen Tausch für alle fest und sichtbar machen, sobald er abgemacht ist?"
+        },
+        {
+          "title": "Nur die Filialleitung kennt die Regeln",
+          "question": "die Regeln automatisch prüfen, damit sie nur bei Problemen entscheiden muss?"
+        },
+        {
+          "title": "Der Arbeitgeber muss die Grenzen prüfen, aber niemand tut es rechtzeitig",
+          "question": "Ruhezeit und Stundengrenzen prüfen, bevor ein Tausch fest ist?"
+        },
+        {
+          "title": "Immer dieselben springen ein, und manchmal kommt niemand",
+          "question": "schnell Vertretung finden und Extraschichten fairer verteilen?"
+        },
+        {
+          "title": "Nach einem Tausch zu fragen fühlt sich an wie Betteln",
+          "question": "Menschen nach Vertretung fragen lassen, ohne dass sie sich als Bittsteller fühlen?"
+        },
+        {
+          "title": "WhatsApp ist beliebt, aber laut und nicht für alle",
+          "question": "die Einfachheit von WhatsApp behalten, ohne den Lärm und ohne Telefonnummern zu teilen?"
+        },
+        {
+          "title": "Freie Tage werden immer wieder von Hand gesammelt",
+          "question": "die Wünsche aller an einem Ort sammeln, bevor der Dienstplan entsteht?"
+        }
+      ],
+      "personasTitle": "Drei Personen, drei Aufgaben *im selben Tausch*",
+      "personasLead": "Proto-Personas aus Mustern in den Interviews, nicht aus einzelnen Personen.",
+      "personas": [
+        {
+          "name": "Sandra",
+          "job": "sucht Vertretung",
+          "role": "Kassiererin in Teilzeit, 25 Stunden, mit Schlüssel",
+          "basis": "Basiert auf P2, P4",
+          "items": [
+            "Will tauschen, ohne Stress und ohne zu betteln",
+            "Muss klar wissen, wann der Tausch fest ist",
+            "Bis dahin bleibt es ihre Schicht"
+          ]
+        },
+        {
+          "name": "Jonas",
+          "job": "übernimmt die Schicht",
+          "role": "Werkstudent, 12-Stunden-Vertrag, gesetzliche Grenze 20 Stunden",
+          "basis": "Basiert auf P3, P5, P6",
+          "items": [
+            "Will Extraschichten und mehr Geld",
+            "Darf seine Stundengrenze nicht aus Versehen überschreiten",
+            "Will niemandem absagen müssen"
+          ]
+        },
+        {
+          "name": "Katrin",
+          "job": "bestätigt und plant",
+          "role": "Filialleiterin, Edeka",
+          "basis": "Basiert auf P7, P8",
+          "items": [
+            "Will einen Tausch in 1 Minute prüfen, nicht in 15",
+            "Alle Anfragen an einem Ort, der Plan aktualisiert sich selbst",
+            "Nach einem Monat nicht mehr Arbeit als mit Excel"
+          ]
+        }
+      ]
+    },
+    "ideas": {
+      "title": "24 Ideen, ein MVP, *zwei Flows*",
+      "lead": "Ich habe Ideen zu den Fragen gesammelt und nach Wirkung und Aufwand sortiert. Die Regelprüfung war eine große Wette. Aber ohne sie würde die App der Filialleitung keine Arbeit sparen, also kam sie ins MVP.",
+      "scope": [
+        {
+          "tag": "Flow 1",
+          "title": "Vor dem Dienstplan",
+          "text": "Das Team markiert Tage, an denen es nicht arbeiten kann („Wunschfrei“). Die Filialleitung sieht beim Planen alle an einem Ort."
+        },
+        {
+          "tag": "Flow 2",
+          "title": "Nach dem Dienstplan",
+          "text": "Mitarbeitende fragen das Team nach Vertretung. Nur wer frei ist und darf, sieht die Anfrage. Die App prüft die Regeln, die Filialleitung bestätigt."
+        },
+        {
+          "tag": "Vision",
+          "title": "Ein KI-Entwurf für den Plan",
+          "text": "Heute füllt die App freie Plätze nur mit regelbasierten Vorschlägen, und die Filialleitung nimmt jeden einzeln an."
+        }
+      ],
+      "matrixTitle": "Wirkung und Aufwand",
+      "quadrants": [
+        {
+          "name": "Quick Wins",
+          "axis": "Hohe Wirkung · wenig Aufwand",
+          "items": [
+            "Status des Tauschs",
+            "Hinweis, wenn niemand antwortet",
+            "Link und Code, kein Passwort",
+            "Nachricht, wenn es fest ist",
+            "Warnung zur Ruhezeit",
+            "Keine Telefonnummern teilen",
+            "Anfragetext mit einem Tap",
+            "Absagen mit einem Tap",
+            "Nur relevante Nachrichten",
+            "Freie Tage an einem Ort"
+          ]
+        },
+        {
+          "name": "Große Wetten",
+          "axis": "Hohe Wirkung · viel Aufwand",
+          "items": [
+            "Sofortige Regelprüfung",
+            "Nur wer frei ist und darf",
+            "Plan aktualisiert sich selbst",
+            "Profil pro Person",
+            "Sauberer Tausch: nur informieren",
+            "Verbleibende Stunden oder Geld",
+            "Extraschichten pro Person",
+            "Regeln einmal einrichten",
+            "Live-Link zum Dienstplan"
+          ]
+        },
+        {
+          "name": "Nice to have",
+          "axis": "Wenig Wirkung · wenig Aufwand",
+          "items": [
+            "Tage mit „Ich will Extraschichten“",
+            "Anfrage ans Team"
+          ]
+        },
+        {
+          "name": "Erst mal nicht",
+          "axis": "Wenig Wirkung · viel Aufwand",
+          "items": [
+            "Grenzwarnung an die Filialleitung",
+            "Monatliche Stundenübersicht",
+            "WhatsApp-Bot"
+          ]
+        }
+      ],
+      "flowTitle": "Flow 2: ein Tausch, *von „Ich kann nicht“ bis „Bestätigt“*",
+      "lanes": {
+        "sandra": "Sandra",
+        "app": "App",
+        "jonas": "Jonas",
+        "katrin": "Katrin"
+      },
+      "flow": [
+        {
+          "lane": "sandra",
+          "text": "Öffnet ihre Schicht und sucht Vertretung"
+        },
+        {
+          "lane": "app",
+          "text": "Findet alle, die frei sind und dürfen"
+        },
+        {
+          "lane": "sandra",
+          "text": "Sendet die Anfrage und sieht die Frist"
+        },
+        {
+          "lane": "jonas",
+          "text": "Sieht die offene Schicht und tippt „Ich kann“"
+        },
+        {
+          "lane": "app",
+          "text": "Prüft die Regeln noch einmal und hält die Schicht frei"
+        },
+        {
+          "lane": "katrin",
+          "text": "Bestätigt oder lehnt ab, mit einem Klick"
+        },
+        {
+          "lane": "app",
+          "text": "Aktualisiert den Plan und informiert beide"
+        }
+      ],
+      "flowNote": "Sagt bis zur Frist niemand zu, informiert die App Katrin. Sie sieht, wer frei ist und darf, und fragt direkt an.",
+      "flowLink": "Den ganzen Flow mit Sonderfällen in FigJam ansehen"
+    },
+    "testing": {
+      "title": "Jede Testrunde hat *das Design verändert*",
+      "lead": "Ich habe in jeder Phase mit echten Mitarbeitenden getestet. Meist ging es um kleine Wörter und fehlende Links, manchmal um die Struktur der App.",
+      "rounds": [
+        {
+          "name": "Lo-Fi-Test",
+          "text": "5 Mitarbeitende, lautes Denken. Der Login war unklar, die heutige Schicht fehlte, und man konnte nicht nur einen Vormittag sperren.",
+          "count": "5",
+          "unit": "Probleme",
+          "value": 5
+        },
+        {
+          "name": "Erster Hi-Fi-Test",
+          "text": "1 Person. Anfragen und ihr Status waren schwer zu finden, die Filialleitung konnte keine Schicht neu vergeben, und „Extra“-Stunden waren unklar.",
+          "count": "8",
+          "unit": "Probleme",
+          "value": 8
+        },
+        {
+          "name": "Hi-Fi-Runden",
+          "text": "3 Personen in kurzen Runden. Eine Filialleitung war nicht verfügbar, deshalb ging eine Person mit viel Produkterfahrung die Planungs-Flows in dieser Rolle durch. Gefunden: der Name „Meine Tage“, Wochennummern und keine Personalplanung pro Schicht.",
+          "count": "16",
+          "unit": "Probleme",
+          "value": 16
+        },
+        {
+          "name": "Expert Walkthrough",
+          "text": "Der ganze Prototyp aus Sicht von Sandra, Jonas und Katrin, jede Zahl mit einem Dienstplan abgeglichen.",
+          "count": "~25",
+          "unit": "Korrekturen",
+          "value": 25
+        }
+      ],
+      "exampleTitle": "Eine Seite, *drei Versionen*",
+      "exampleLead": "Am stärksten hat sich die Seite verändert, auf der das Team freie Tage meldet.",
+      "versions": [
+        {
+          "tag": "Lo-Fi",
+          "text": "Man konnte nicht nur den Vormittag oder nur den Abend sperren.",
+          "alt": "Lo-Fi-Wireframe von „Meine Tage“ mit Tageskacheln und Senden-Button"
+        },
+        {
+          "tag": "Erstes Hi-Fi",
+          "text": "Besser, aber „Meine Tage“ meint umgangssprachlich die Periode, und niemand verstand Wochennummern wie „Woche 51“.",
+          "alt": "Erste Hi-Fi-Version von „Meine Tage“ mit Wochennummer und Tagesliste"
+        },
+        {
+          "tag": "Final",
+          "text": "Kein eigener Tab mehr. „Wunschfrei“ steckt im Dienstplan-Kalender, mit Datum statt Wochennummer, Auswahl pro Schicht und „Jeden Mittwoch“ für feste Termine.",
+          "alt": "Finale Auswahl „Wunschfrei“ im Dienstplan mit Optionen pro Schicht"
+        }
+      ]
+    },
+    "staff": {
+      "title": "Vertretung in *drei Taps*",
+      "lead": "Die Team-App ist für das Handy in der Tasche gemacht: kurze Pausen, eine Hand, einfaches Deutsch.",
+      "galleryLabel": "App-Screens, auf kleinen Displays horizontal scrollen",
+      "askTitle": "Sandra sucht Vertretung",
+      "ask": [
+        {
+          "title": "Ein Schritt Reibung",
+          "text": "Auf der Startseite gibt es keinen Button „Ich kann nicht“. Sie tippt auf ihre Schicht, der Tausch liegt in einem kurzen Menü. So gibt niemand aus Versehen eine Schicht ab.",
+          "alt": "Aktionsmenü einer Schicht mit dem Button „Vertretung suchen“"
+        },
+        {
+          "title": "Kein Betteln",
+          "text": "Die Anfrage geht an alle, die frei sind und dürfen. Sie muss niemanden persönlich fragen und sieht die Frist.",
+          "alt": "Bestätigung mit Frist und dem Button „Anfrage senden“"
+        },
+        {
+          "title": "Klares Warten",
+          "text": "Drei Schritte, und wo sie gerade steht. Die Schicht bleibt bei ihr, bis Katrin bestätigt.",
+          "alt": "Status der Anfrage mit drei Schritten, der zweite ist aktiv"
+        },
+        {
+          "title": "Wirklich fest",
+          "text": "Ein klarer Zustand: von Katrin bestätigt, Plan aktualisiert, nichts mehr zu tun.",
+          "alt": "Bestätigung: Jonas übernimmt deine Schicht"
+        }
+      ],
+      "takeTitle": "Jonas sieht, warum eine Schicht passt",
+      "take": [
+        {
+          "title": "Außerhalb der App",
+          "text": "Eine Live-Aktivität zeigt die laufende Schicht auf dem Sperrbildschirm, ohne Namen aus dem Team.",
+          "alt": "Sperrbildschirm mit Live-Aktivität zur laufenden Schicht"
+        },
+        {
+          "title": "Regeln, schon geprüft",
+          "text": "Abteilung, freie Zeit, Ruhezeit und seine Grenze als Werkstudent. Der eine Hinweis steht in derselben Liste.",
+          "alt": "Offene Schicht mit vier geprüften Regeln und einem Hinweis"
+        },
+        {
+          "title": "Dienstplan ohne Foto",
+          "text": "Wer arbeitet wann, Tausche sind markiert. Er aktualisiert sich nach jedem bestätigten Tausch.",
+          "alt": "Tagesansicht im Dienstplan mit markiertem Tausch"
+        },
+        {
+          "title": "Stunden zum Nachprüfen",
+          "text": "Plan plus Extra ergibt die Summe, mit PDF für den Abgleich mit der Lohnabrechnung.",
+          "alt": "Stunden und Verlauf für einen Monat"
+        }
+      ]
+    },
+    "manager": {
+      "title": "Katrin entscheidet nur, *wo es ein Problem gibt*",
+      "lead": "Das Planungstool läuft am Computer im Büro. Es zeigt Hinweise zuerst und lässt jede Entscheidung bei ihr.",
+      "scrollHint": "Seitlich wischen, um den ganzen Screen zu sehen",
+      "screens": [
+        {
+          "title": "Zu entscheiden",
+          "text": "Tausche mit Hinweis stehen oben, mit dem Grund in einem Satz. Saubere Tausche sind gruppiert und werden mit einem Klick bestätigt.",
+          "alt": "Entscheidungsseite mit zwei offenen Fällen und drei Tauschen ohne Hinweis"
+        },
+        {
+          "title": "Nach Schicht planen, nicht nach Zelle",
+          "text": "Jede Schicht zeigt, wie viele Personen sie braucht und wie viele sie hat: „2 von 3 · 1 fehlt“. Der Bedarf wird einmal pro Abteilung und Tag festgelegt.",
+          "alt": "Wochenplanung nach Schichten mit markierten freien Plätzen"
+        },
+        {
+          "title": "Wer kann die Lücke füllen?",
+          "text": "Zuerst verfügbare Personen, dann Personen mit Hinweis, dann alle, die nicht können, jeweils mit Grund. Die beste Wahl ist markiert.",
+          "alt": "Seitenleiste mit Personen für einen freien Platz"
+        },
+        {
+          "title": "Vorschläge, kein Autopilot",
+          "text": "„Automatisch füllen“ schlägt Personen für freie Plätze vor, gestrichelt markiert. Katrin prüft sie und übernimmt sie selbst.",
+          "alt": "Wochenansicht nach Personen mit gestrichelten Vorschlägen"
+        },
+        {
+          "title": "Verlauf für die Lohnabrechnung",
+          "text": "Jede Änderung mit Zeit und Person, dazu ein Export für die Lohnabrechnung.",
+          "alt": "Verlauf aller Änderungen am Dienstplan"
+        }
+      ]
+    },
+    "rules": {
+      "title": "Arbeitsrecht *als Designmaterial*",
+      "lead": "Nur die Filialleitung kannte die Regeln und prüfte sie von Hand. In Planklar prüft die App sie, bevor jemand eine Anfrage sieht. Niemand sieht eine Regel, die eingehalten ist, nur das Ergebnis: „passt für dich“.",
+      "items": [
+        {
+          "value": "11 Std.",
+          "text": "Ruhezeit zwischen zwei Schichten (§ 5 ArbZG). Ist die Pause nach einer Spätschicht kürzer, wird die Frühschicht nicht angeboten."
+        },
+        {
+          "value": "10 Std.",
+          "text": "Maximum pro Tag. Niemand bekommt Früh- und Spätschicht am selben Tag."
+        },
+        {
+          "value": "20 Std.",
+          "text": "Wochengrenze für Werkstudierende im Semester. Jonas sieht sie, bevor er zusagt."
+        },
+        {
+          "value": "43 Std.",
+          "text": "Minijob-Grenze pro Monat, in Stunden statt in Geld, damit man sie leicht vergleichen kann."
+        },
+        {
+          "value": "Unter 18",
+          "text": "12 Stunden Ruhezeit, keine Arbeit nach 20:00 Uhr, höchstens 5 Tage pro Woche. Lea kann am Montag nur deshalb eine Spätschicht übernehmen, weil sie um 19:00 Uhr endet."
+        },
+        {
+          "value": "Schlüssel",
+          "text": "Die Öffnungsschicht braucht eine Person mit Schlüssel. Ein Tausch, bei dem die einzige fehlt, wird nicht angeboten."
+        }
+      ]
+    },
+    "system": {
+      "title": "„Plan“ plus „klar“: *ein Plan, der klar ist*",
+      "lead": "Das Logo ist ein Raster aus Schichten mit einem Haken darin. Violett steht für Vertrauen und Aktion, Limette für „erledigt“ und Spätschichten.",
+      "logoTitle": "Logo",
+      "logoNote": "Ein Dienstplan-Raster mit 4 × 4 Schichten. Vier limettengrüne Felder bilden den Haken.",
+      "colorsTitle": "Farben",
+      "colors": {
+        "violet": "Violett",
+        "lime": "Limette",
+        "ink": "Tinte",
+        "soft": "Hell"
+      },
+      "typeTitle": "Schrift",
+      "typeNote": "Lexend, weil sie für leichtes Lesen entworfen wurde.",
+      "darkTitle": "Hell und dunkel",
+      "darkNote": "Beide Modi kommen aus denselben Tokens.",
+      "lightAlt": "Startseite im hellen Modus",
+      "darkAlt": "Startseite im dunklen Modus",
+      "details": [
+        {
+          "title": "Barrierefreiheit",
+          "text": "WCAG 2.2 AA: Alle 13 Farbpaare bestehen in Hell und Dunkel. Touch-Ziele sind 44 px groß, Text funktioniert bei 200 %. Das Barrierefreiheitsstärkungsgesetz (BFSG) gilt seit dem 28. Juni 2025."
+        },
+        {
+          "title": "Zustände",
+          "text": "Laden, offline, nicht gesendet, leer und ein neuer Markt ganz ohne Plan."
+        },
+        {
+          "title": "Einfaches Deutsch",
+          "text": "Ein Glossar und Regeln für den Ton: „über Vertrag“ statt „Überstunden“, „Nicht geklappt“ statt „Abgelehnt“, Zeiten immer als 7:00–13:00."
+        },
+        {
+          "title": "Handoff",
+          "text": "Eine Dev-Seite in Figma mit Flows, Regelprüfung, Regeln für Mitteilungen, Sonderfällen, Motion-Tokens und Notizen im Dev Mode."
+        }
+      ]
+    },
+    "results": {
+      "title": "Was belegt ist, *und was als Nächstes kommt*",
+      "lead": "Jede Testrunde fand echte Probleme, und alle sind im Prototyp behoben. Als Nächstes folgt ein finaler Test mit 3 bis 5 neuen Personen. Eine Einschränkung bisher: Die Screens für die Filialleitung testete eine Person mit Produkterfahrung in dieser Rolle, keine echte Filialleitung. Beim finalen Test ist eine dabei.",
+      "targetsTitle": "Ziele für den finalen Test",
+      "targets": [
+        {
+          "value": "80 %+",
+          "text": "Erfolgsquote bei „Finde Vertretung für deine Schicht“"
+        },
+        {
+          "value": "< 2 Min.",
+          "text": "für eine komplette Tauschanfrage"
+        },
+        {
+          "value": "SUS 75+",
+          "text": "und die Aussage, dass es so einfach ist wie WhatsApp"
+        }
+      ],
+      "learnedTitle": "Was ich *gelernt* habe",
+      "learned": [
+        {
+          "title": "Wörter sind Design",
+          "text": "Die größte einzelne Verbesserung war ein Name. „Meine Tage“ sah auf dem Papier gut aus und bedeutet umgangssprachlich etwas anderes."
+        },
+        {
+          "title": "Einfach kann unfair sein",
+          "text": "Eine Filialleiterin warnte: Ein leichterer Tausch schickt noch mehr Schichten zu denen, die nie nein sagen. Deshalb geht die Anfrage ans ganze Team, nicht an eine Person."
+        },
+        {
+          "title": "Eine einzige Quelle",
+          "text": "Ein Durchgang als alle drei Personas fand rund 25 kleine Widersprüche bei Stunden und Namen. Jetzt folgt jeder Screen demselben Dienstplan."
+        },
+        {
+          "title": "Reibung kann schützen",
+          "text": "Der Tausch liegt einen Tap weiter weg. Das macht ihn ruhiger, nicht schwerer. Niemand gibt aus Versehen eine Schicht ab."
+        }
+      ],
+      "exploreTitle": "Selbst ausprobieren",
+      "exploreLead": "Erlebe denselben Tausch aus drei Perspektiven, oder schau hinter die Kulissen.",
+      "flows": [
+        {
+          "key": "sandra",
+          "title": "Sandra",
+          "text": "Vertretung für eine Schicht finden"
+        },
+        {
+          "key": "jonas",
+          "title": "Jonas",
+          "text": "Eine offene Schicht übernehmen"
+        },
+        {
+          "key": "katrin",
+          "title": "Katrin",
+          "text": "Am Computer entscheiden und planen"
+        }
+      ],
+      "files": [
+        {
+          "key": "file",
+          "title": "Design-Datei",
+          "text": "Alle Hi-Fi-Screens in Figma"
+        },
+        {
+          "key": "board",
+          "title": "Research-Board",
+          "text": "Interviews, Erkenntnisse und Flows in FigJam"
+        },
+        {
+          "key": "handoff",
+          "title": "Handoff-Seite",
+          "text": "Regeln, Sonderfälle und Specs für die Entwicklung"
+        }
+      ],
+      "disclaimer": "Planklar ist ein Portfolio-Konzept. Interviews und Tests fanden mit echten Mitarbeitenden statt, alle Teilnehmenden sind anonym (P1 bis P8)."
     }
   }
 }

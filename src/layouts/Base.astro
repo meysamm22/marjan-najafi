@@ -7,19 +7,21 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getImage } from 'astro:assets';
-import { type Lang, base, languages, localePath, useT } from '../i18n';
-import shareImage from '../assets/tebeto/collage-wide.png';
+import { type Lang, type Route, base, languages, localePath, useT } from '../i18n';
+import shareTebeto from '../assets/tebeto/collage-wide.png';
+import sharePlanklar from '../assets/planklar/share.png';
 
 interface Props {
   lang: Lang;
-  route: '' | 'tebeto';
+  route: Route;
   title: string;
   description: string;
 }
 
 const { lang, route, title, description } = Astro.props;
 const t = useT(lang);
-const page = route === 'tebeto' ? 'tebeto' : 'home';
+const page = route || 'home';
+const shareImage = route === 'planklar' ? sharePlanklar : shareTebeto;
 
 // Absolute URLs for link previews; only available once the site URL is known.
 const canonical = Astro.site ? new URL(localePath(lang, route), Astro.site).href : undefined;

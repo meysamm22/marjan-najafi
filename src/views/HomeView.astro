@@ -2,9 +2,11 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { type Lang, fmt, localePath, useT } from '../i18n';
+import { type Lang, cases, fmt, localePath, useT } from '../i18n';
 import portrait from '../assets/marjan.webp';
 import collage from '../assets/tebeto/collage-tall.png';
+import planklarPhone from '../assets/planklar/app/start.png';
+import planklarDesktop from '../assets/planklar/manager/decide.png';
 
 interface Props {
   lang: Lang;
@@ -12,7 +14,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useT(lang);
-const caseUrl = localePath(lang, 'tebeto');
+const tebetoUrl = localePath(lang, 'tebeto');
 ---
 
 <Base lang={lang} route="" title={t.meta.homeTitle} description={t.meta.homeDescription}>
@@ -37,7 +39,7 @@ const caseUrl = localePath(lang, 'tebeto');
         </h1>
         <p class="lead" data-reveal style="--i:5">{t.hero.lead}</p>
         <div class="hero__cta" data-reveal style="--i:6">
-          <a class="btn btn-primary" href={caseUrl}>
+          <a class="btn btn-primary" href="#work">
             {t.hero.ctaPrimary}
             <Icon name="arrow-right" />
           </a>
@@ -168,42 +170,64 @@ const caseUrl = localePath(lang, 'tebeto');
         <p class="lead" data-reveal style="--i:2">{t.work.lead}</p>
       </div>
 
-      <article class="work-card on-dusk" data-reveal="scale" data-tilt="2.5">
-        <div class="work-card__copy">
-          <p class="work-card__tagline">{t.work.tagline}</p>
-          <h3 class="display work-card__name">
-            <a href={caseUrl}>{t.work.name}</a>
-          </h3>
-          <p class="work-card__summary">{t.work.summary}</p>
-          <ul class="chip-list">
-            {t.work.tags.map((tag) => <li class="chip">{tag}</li>)}
-          </ul>
-          <dl class="work-card__facts">
-            {
-              t.work.facts.map((f) => (
-                <div>
-                  <dt>{f.label}</dt>
-                  <dd>{f.value}</dd>
+      <div class="work-list">
+        {
+          cases.map((id) => {
+            const project = t.work.projects[id];
+            return (
+              <article class={`work-card work-card--${id} on-dusk`} data-reveal="scale" data-tilt="2.5">
+                <div class="work-card__copy">
+                  <p class="work-card__tagline">{project.tagline}</p>
+                  <h3 class="display work-card__name">
+                    <a href={localePath(lang, id)}>{project.name}</a>
+                  </h3>
+                  <p class="work-card__summary">{project.summary}</p>
+                  <ul class="chip-list">
+                    {project.tags.map((tag) => (
+                      <li class="chip">{tag}</li>
+                    ))}
+                  </ul>
+                  <dl class="work-card__facts">
+                    {project.facts.map((f) => (
+                      <div>
+                        <dt>{f.label}</dt>
+                        <dd>{f.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <span class="btn btn-primary work-card__cta" aria-hidden="true">
+                    {t.work.cta}
+                    <Icon name="arrow-right" />
+                  </span>
                 </div>
-              ))
-            }
-          </dl>
-          <span class="btn btn-primary work-card__cta" aria-hidden="true">
-            {t.work.cta}
-            <Icon name="arrow-right" />
-          </span>
-        </div>
-        <div class="work-card__stage">
-          <Image
-            src={collage}
-            alt={t.work.imageAlt}
-            widths={[520, 800, 1200]}
-            sizes="(max-width: 900px) 92vw, 560px"
-            loading="lazy"
-            transition:name="tebeto-collage"
-          />
-        </div>
-      </article>
+                {id === 'tebeto' ? (
+                  <div class="work-card__stage">
+                    <Image
+                      class="work-card__cover"
+                      src={collage}
+                      alt={project.imageAlt}
+                      widths={[520, 800, 1200]}
+                      sizes="(max-width: 900px) 92vw, 560px"
+                      loading="lazy"
+                      transition:name="tebeto-collage"
+                    />
+                  </div>
+                ) : (
+                  <div class="work-card__stage" role="img" aria-label={project.imageAlt} transition:name="planklar-stage">
+                    <div class="roster" aria-hidden="true">
+                      {Array.from({ length: 48 }, (_, i) => (
+                        <i class:list={{ on: [3, 10, 5].includes(i) }} />
+                      ))}
+                    </div>
+                    <Image class="work-card__desk" src={planklarDesktop} alt="" widths={[720, 1080, 1440]} sizes="(max-width: 900px) 150vw, 800px" loading="lazy" />
+                    <Image class="work-card__phone" src={planklarPhone} alt="" widths={[260, 390, 520]} sizes="(max-width: 900px) 46vw, 260px" loading="lazy" />
+                  </div>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
     </div>
   </section>
 
@@ -235,7 +259,7 @@ const caseUrl = localePath(lang, 'tebeto');
                   ))}
                 </ul>
                 {i === 0 && (
-                  <a class="text-link tl__link" href={caseUrl}>
+                  <a class="text-link tl__link" href={tebetoUrl}>
                     {t.work.cta} →
                   </a>
                 )}
@@ -702,6 +726,10 @@ const caseUrl = localePath(lang, 'tebeto');
   }
 
   /* ── Featured project ───────────────────────────────────────────── */
+  .work-list {
+    display: grid;
+    gap: clamp(20px, 2.6vw, 32px);
+  }
   .work-card {
     position: relative;
     display: grid;
@@ -789,7 +817,7 @@ const caseUrl = localePath(lang, 'tebeto');
     overflow: hidden;
     background: linear-gradient(160deg, #f6f8fc, #d3e2f6);
   }
-  .work-card__stage :global(img) {
+  .work-card__stage :global(.work-card__cover) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -799,8 +827,69 @@ const caseUrl = localePath(lang, 'tebeto');
     transform: scale(1.03);
     transition: transform 1.2s var(--ease-out);
   }
-  .work-card:hover .work-card__stage :global(img) {
+  .work-card:hover .work-card__stage :global(.work-card__cover) {
     transform: scale(1.09) translateY(-2%);
+  }
+
+  /* second card mirrors the first */
+  @media (min-width: 901px) {
+    .work-card--tebeto {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    }
+    .work-card--tebeto .work-card__stage {
+      order: -1;
+    }
+  }
+  .work-card--planklar::before {
+    background:
+      radial-gradient(520px circle at var(--mx, 20%) var(--my, 10%), rgb(108 86 220 / 0.5), transparent 70%),
+      radial-gradient(60% 60% at 0% 100%, rgb(212 245 90 / 0.1), transparent 70%);
+  }
+  .work-card--planklar .work-card__stage {
+    background: linear-gradient(155deg, #5a44d6, #37249f);
+    isolation: isolate;
+  }
+  .roster {
+    position: absolute;
+    inset: 4%;
+    z-index: -1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-content: start;
+    gap: 3%;
+  }
+  .roster i {
+    aspect-ratio: 1;
+    border-radius: 24%;
+    background: rgb(255 255 255 / 0.07);
+  }
+  .roster i.on {
+    background: #d4f55a;
+    opacity: 0.9;
+  }
+  .work-card__stage :global(.work-card__desk),
+  .work-card__stage :global(.work-card__phone) {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    filter: drop-shadow(0 24px 32px rgb(20 10 70 / 0.45));
+    transition: transform 1.2s var(--ease-out);
+  }
+  .work-card__stage :global(.work-card__desk) {
+    width: 142%;
+    left: 26.5%;
+    top: 22%;
+  }
+  .work-card__stage :global(.work-card__phone) {
+    width: 46%;
+    left: 8%;
+    bottom: -9%;
+  }
+  .work-card:hover .work-card__stage :global(.work-card__desk) {
+    transform: translateX(-2.5%);
+  }
+  .work-card:hover .work-card__stage :global(.work-card__phone) {
+    transform: translateY(-2.5%);
   }
 
   /* ── Experience timeline ────────────────────────────────────────── */
@@ -1054,6 +1143,10 @@ const caseUrl = localePath(lang, 'tebeto');
     .work-card__stage {
       aspect-ratio: 4 / 3.4;
       margin-top: 0;
+    }
+    .work-card__stage :global(.work-card__phone) {
+      top: 9%;
+      bottom: auto;
     }
     .timeline {
       --rail: 0px;

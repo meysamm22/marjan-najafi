@@ -1,0 +1,1706 @@
+---
+import { Image } from 'astro:assets';
+import '@fontsource-variable/lexend';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PlanklarMark from '../components/PlanklarMark.astro';
+import { type Lang, fmt, localePath, useT } from '../i18n';
+import '../styles/case.css';
+import { affinity, figma, planklarColors } from '../data/profile';
+import start from '../assets/planklar/app/start.png';
+import startDark from '../assets/planklar/app/start-dark.png';
+import openShift from '../assets/planklar/app/open-shift.png';
+import confirmed from '../assets/planklar/app/confirmed.png';
+import shiftSheet from '../assets/planklar/app/shift-sheet.png';
+import askCover from '../assets/planklar/app/ask-cover.png';
+import requestStatus from '../assets/planklar/app/request-status.png';
+import lockScreen from '../assets/planklar/app/lock-screen.png';
+import roster from '../assets/planklar/app/roster.png';
+import hours from '../assets/planklar/app/hours.png';
+import daysLofi from '../assets/planklar/app/days-lofi.png';
+import daysHifi from '../assets/planklar/app/days-hifi.png';
+import wunschfrei from '../assets/planklar/app/wunschfrei.png';
+import decide from '../assets/planklar/manager/decide.png';
+import planShifts from '../assets/planklar/manager/plan-shifts.png';
+import fillGap from '../assets/planklar/manager/fill-gap.png';
+import suggestions from '../assets/planklar/manager/suggestions.png';
+import history from '../assets/planklar/manager/history.png';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useT(lang);
+const c = t.planklar;
+const links = figma.planklar;
+
+const chapterIds = ['problem', 'research', 'insights', 'ideas', 'testing', 'staff', 'manager', 'rules', 'system', 'results'];
+const no = (i: number) => String(i + 1).padStart(2, '0');
+
+const versions = [daysLofi, daysHifi, wunschfrei];
+const staffFlows = [
+  { title: c.staff.askTitle, steps: c.staff.ask, images: [shiftSheet, askCover, requestStatus, confirmed], numbered: true },
+  { title: c.staff.takeTitle, steps: c.staff.take, images: [lockScreen, openShift, roster, hours], numbered: false },
+];
+const managerScreens = [decide, planShifts, fillGap, suggestions, history];
+
+const sources = ['staff', 'manager', 'note'] as const;
+const sourceTotal = (key: (typeof sources)[number]) => affinity.reduce((sum, row) => sum + row[key], 0);
+
+// Swim lanes: one column per step, one row per lane, joined by a soft curve.
+const laneKeys = ['sandra', 'app', 'jonas', 'katrin'] as const;
+const laneOf = (step: { lane: string }) => laneKeys.indexOf(step.lane as (typeof laneKeys)[number]);
+const flowPath = c.ideas.flow
+  .map((step, i) => {
+    const x = i * 100 + 50;
+    const y = laneOf(step) * 100 + 50;
+    if (i === 0) return `M${x} ${y}`;
+    const py = laneOf(c.ideas.flow[i - 1]) * 100 + 50;
+    return `C${x - 50} ${py} ${x - 50} ${y} ${x} ${y}`;
+  })
+  .join('');
+const maxRound = Math.max(...c.testing.rounds.map((r) => r.value));
+const fileIcons = { file: 'layers', board: 'notes', handoff: 'code' } as const;
+---
+
+<Base lang={lang} route="planklar" title={t.meta.planklarTitle} description={t.meta.planklarDescription}>
+  <div class="progress" data-progress aria-hidden="true"></div>
+
+  <nav class="rail" aria-label={t.case.chaptersLabel}>
+    <ol>
+      {
+        c.chapters.map((name, i) => (
+          <li>
+            <a href={`#${chapterIds[i]}`} data-spy={chapterIds[i]}>
+              <span class="rail__no">{no(i)}</span>
+              <span class="rail__name">{name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <!-- ───────────────────────────── Hero ───────────────────────────── -->
+  <section class="c-hero">
+    <div class="c-hero__wash" aria-hidden="true"></div>
+    <div class="container">
+      <a class="back" href={localePath(lang)} data-reveal>
+        <Icon name="arrow-left" size={18} />
+        {t.case.back}
+      </a>
+
+      <div class="c-hero__grid">
+        <div class="c-hero__copy">
+          <p class="kicker" data-reveal>{c.eyebrow}</p>
+          <p class="wordmark" data-reveal style="--i:1">
+            <PlanklarMark size={46} />
+            <span><b>Plan</b>klar</span>
+          </p>
+          <h1 class="display hero-title" data-reveal style="--i:2" set:html={fmt(c.title)} />
+          <p class="lead" data-reveal style="--i:3">{c.lead}</p>
+          <div class="c-hero__cta" data-reveal style="--i:4">
+            <a class="btn btn-primary" href={links.sandra} target="_blank" rel="noopener noreferrer">
+              {c.protoCta}
+              <Icon name="arrow-up-right" />
+            </a>
+            <a class="btn btn-ghost" href={links.file} target="_blank" rel="noopener noreferrer">{c.fileCta}</a>
+          </div>
+        </div>
+
+        <div class="stage" role="img" aria-label={c.heroAlt} data-reveal="scale" style="--i:1" transition:name="planklar-stage">
+          <div class="stage__grid" aria-hidden="true">
+            {Array.from({ length: 48 }, (_, i) => <i class:list={{ on: [1, 7, 5, 13].includes(i) }} />)}
+          </div>
+          <Image class="stage__side stage__side--l" src={start} alt="" widths={[260, 390, 520]} sizes="(max-width: 900px) 30vw, 200px" loading="eager" />
+          <Image class="stage__side stage__side--r" src={confirmed} alt="" widths={[260, 390, 520]} sizes="(max-width: 900px) 30vw, 200px" loading="eager" />
+          <Image class="stage__main" src={openShift} alt="" widths={[300, 480, 640]} sizes="(max-width: 900px) 38vw, 250px" loading="eager" fetchpriority="high" data-parallax="14" />
+        </div>
+      </div>
+
+      <dl class="c-meta">
+        {
+          c.meta.map((m, i) => (
+            <div data-reveal style={`--i:${i}`}>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <dl class="numbers on-dusk" data-reveal>
+        {
+          c.stats.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd class="display">{s.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── 01 Problem ───────────────────────── -->
+  <section class="section chapter" id="problem">
+    <div class="container">
+      <header class="chapter__head">
+        <span class="chapter__no" data-reveal>{no(0)}</span>
+        <h2 class="display display-l" data-reveal style="--i:1" set:html={fmt(c.problem.title)} />
+        <p class="lead" data-reveal style="--i:2">{c.problem.lead}</p>
+      </header>
+
+      <div class="problem">
+        <div class="problem__quotes">
+          {
+            c.problem.quotes.map((q, i) => (
+              <figure class="voice" data-reveal style={`--i:${i}`}>
+                <blockquote>
+                  <p lang="de">{q.text}</p>
+                </blockquote>
+                <figcaption>
+                  {q.translation && <span>{q.translation}</span>}
+                  <cite>{q.who}</cite>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <ul class="problem__today">
+          {
+            c.problem.today.map((item, i) => (
+              <li class="card" data-reveal style={`--i:${i}`}>
+                <h3 class="card-title">{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── 02 Research ──────────────────────── -->
+  <section class="section chapter" id="research">
+    <div class="container">
+      <header class="chapter__head">
+        <span class="chapter__no" data-reveal>{no(1)}</span>
+        <h2 class="display display-l" data-reveal style="--i:1" set:html={fmt(c.research.title)} />
+        <p class="lead" data-reveal style="--i:2">{c.research.lead}</p>
+      </header>
+
+      <ul class="quad">
+        {
+          c.research.facts.map((fact, i) => (
+            <li class="card" data-reveal style={`--i:${i}`}>
+              <p class="display figure">{fact.value}</p>
+              <p>{fact.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="sub sub--row">
+        <div>
+          <h3 class="display display-m" data-reveal>{c.research.mapTitle}</h3>
+          <p class="prose" data-reveal style="--i:1">{c.research.mapLead}</p>
+        </div>
+        <ul class="legend" data-reveal>
+          {
+            sources.map((key) => (
+              <li>
+                <i class={`note note--${key}`} aria-hidden="true" />
+                {c.research.legend[key]} · {sourceTotal(key)}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <ol class="themes">
+        {
+          c.research.themes.map((theme, i) => {
+            const notes = sources.flatMap((key) => Array.from({ length: affinity[i][key] }, () => key));
+            return (
+              <li class="theme card" data-reveal style={`--i:${i % 3}`}>
+                <h4>{theme}</h4>
+                <div class="theme__notes" aria-hidden="true">
+                  {notes.map((key, n) => (
+                    <i class={`note note--${key}`} style={`--n:${n}`} />
+                  ))}
+                  <b>{notes.length}</b>
+                </div>
+                <span class="sr-only">
+                  {sources
+                    .filter((key) => affinity[i][key])
+                    .map((key) => `${c.research.legend[key]}: ${affinity[i][key]}`)
+                    .join(', ')}
+                </span>
+              </li>
+            );
+          })
+        }
+      </ol>
+      <p class="more" data-reveal>
+        <a class="text-link" href={links.board} target="_blank" rel="noopener noreferrer">{c.research.mapLink} ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── 03 Insights ──────────────────────── -->
+  <section class="section chapter" id="insights">
+    <div class="container">
+      <header class="chapter__head">
+        <span class="chapter__no" data-reveal>{no(2)}</span>
+        <h2 class="display display-l" data-reveal style="--i:1" set:html={fmt(c.insights.title)} />
+      </header>
+
+      <p class="statement on-dusk" data-reveal set:html={fmt(c.insights.statement)} />
+
+      <ol class="insights">
+        {
+          c.insights.items.map((item, i) => (
+            <li class="insight" data-reveal>
+              <span class="insight__no" aria-hidden="true">{i + 1}</span>
+              <h3>{item.title}</h3>
+              <p>
+                <span>{c.insights.hmw} …</span> {item.question}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="sub">
+        <h3 class="display display-m" data-reveal set:html={fmt(c.insights.personasTitle)} />
+        <p class="prose" data-reveal style="--i:1">{c.insights.personasLead}</p>
+      </div>
+      <ul class="trio">
+        {
+          c.insights.personas.map((p, i) => (
+            <li class="persona card" data-reveal style={`--i:${i}`}>
+              <span class={`avatar avatar--${i}`} aria-hidden="true">{p.name[0]}</span>
+              <h4 class="display display-m">
+                {p.name} <em>{p.job}</em>
+              </h4>
+              <p class="persona__role">{p.role}</p>
+              <ul class="ticks">
+                {p.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <p class="persona__basis">{p.basis}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 04 Ideas & flow ────────────────────── -->
+  <section class="section chapter" id="ideas">
+    <div class="container">
+      <header class="chapter__head">
+        <span class="chapter__no" data-reveal>{no(3)}</span>
+        <h2 class="display display-l" data-reveal style="--i:1" set:html={fmt(c.ideas.title)} />
+        <p class="lead" data-reveal style="--i:2">{c.ideas.lead}</p>
+      </header>
+
+      <div class="sub sub--first">
+        <h3 class="display display-m" data-reveal>{c.ideas.matrixTitle}</h3>
+      </div>
+      <ul class="matrix">
+        {
+          c.ideas.quadrants.map((quad, qi) => (
+            <li class={`quadrant quadrant--${qi}`} data-reveal style={`--i:${qi % 2}`}>
+              <h4>
+                {quad.name}
+                <span>{quad.axis}</span>
+              </h4>
+              <ul class="chip-list">
+                {quad.items.map((item, ii) => (
+                  <li class:list={['chip', { 'chip--mvp': qi === 1 && ii === 0 }]}>{item}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul class="trio trio--scope">
+        {
+          c.ideas.scope.map((item, i) => (
+            <li class="card" data-reveal style={`--i:${i}`}>
+              <span class="tag">{item.tag}</span>
+              <h3 class="card-title">{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="sub">
+        <h3 class="display display-m" data-reveal set:html={fmt(c.ideas.flowTitle)} />
+      </div>
+      <div class="lanes card" data-reveal>
+        <div class="lanes__bg" aria-hidden="true">
+          {laneKeys.map((key) => <span>{c.ideas.lanes[key]}</span>)}
+        </div>
+        <svg class="lanes__path" viewBox="0 0 700 400" preserveAspectRatio="none" aria-hidden="true">
+          <path d={flowPath} vector-effect="non-scaling-stroke"></path>
+        </svg>
+        <ol>
+          {
+            c.ideas.flow.map((step, i) => (
+              <li style={`--col:${i + 1}; --row:${laneOf(step) + 1}; --n:${i}`} class={`step step--${step.lane}`}>
+                <span class="step__lane">{c.ideas.lanes[step.lane as (typeof laneKeys)[number]]}</span>
+                {step.text}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p class="prose more" data-reveal>
+        {c.ideas.flowNote}{' '}
+        <a class="text-link" href={links.board} target="_blank" rel="noopener noreferrer">{c.ideas.flowLink} ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── 05 Testing ───────────────────────── -->
+  <section class="section chapter" id="testing">
+    <div class="container">
+      <header class="chapter__head">
+        <span class="chapter__no" data-reveal>{no(4)}</span>
+        <h2 class="display display-l" data-reveal style="--i:1" set:html={fmt(c.testing.title)} />
+        <p class="lead" data-reveal style="--i:2">{c.testing.lead}</p>
+      </header>
+
+      <ol class="rounds">
+        {
+          c.testing.rounds.map((round, i) => (
+            <li class="round" data-reveal>
+              <h3 class="card-title">{round.name}</h3>
+              <p>{round.text}</p>
+              <p class="round__count">
+                <b class="display">{round.count}</b> {round.unit}
+              </p>
+              <span class="round__bar" aria-hidden="true">
+                <i style={`--v:${round.value / maxRound}; --n:${i}`} />
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="sub">
+        <h3 class="display display-m" data-reveal set:html={fmt(c.testing.exampleTitle)} />
+        <p class="prose" data-reveal style="--i:1">{c.testing.exampleLead}</p>
+      </div>
+      <div class="shots shots--3" role="region" aria-label={c.staff.galleryLabel} tabindex="0">
+        {
+          c.testing.versions.map((v, i) => (
+            <figure class="shot" data-reveal style={`--i:${i}`}>
+              <Image src={versions[i]} alt={v.alt} widths={[260, 390, 520, 780]} sizes="(max-width: 900px) 230px, 270px" loading="lazy" />
+              <figcaption>
+                <span class:list={['tag', { 'tag--final': i === 2 }]}>{v.tag}</span>
+                <p>{v.text}</p>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────── 06 Staff app ──────────────────────── -->
+  <section class="section chapter" id="staff">
+    <div class="band on-dusk">
+      <header class="chapter__head">
+        <span class="chapter__no" data-reveal>{no(5)}</span>
+        <h2 class="display display-l" data-reveal style="--i:1" set:html={fmt(c.staff.title)} />
+        <p class="lead" data-reveal style="--i:2">{c.staff.lead}</p>
+      </header>
+
+      {
+        staffFlows.map((flow) => (
+          <div class="staff-flow">
+            <h3 class="display display-m" data-reveal>{flow.title}</h3>
+            <div class="shots" role="region" aria-label={`${flow.title}. ${c.staff.galleryLabel}`} tabindex="0">
+              {flow.steps.map((step, i) => (
+                <figure class="shot" data-reveal style={`--i:${i}`}>
+                  <Image src={flow.images[i]} alt={step.alt} widths={[260, 390, 520, 780]} sizes="(max-width: 900px) 230px, 270px" loading="lazy" />
+                  <figcaption>
+                    <h4>
+                      {flow.numbered && <span>{i + 1}</span>}
+                      {step.title}
+                    </h4>
+                    <p>{step.text}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 07 Manager tool ────────────────────── -->
+  <section class="section chapter" id="manager">
+    <div class="container">
+      <header class="chapter__head">
+        <span class="chapter__no" data-reveal>{no(6)}</span>
+        <h2 class="display display-l" data-reveal style="--i:1" set:html={fmt(c.manager.title)} />
+        <p class="lead" data-reveal style="--i:2">{c.manager.lead}</p>
+        <p class="swipe-hint">{c.manager.scrollHint}</p>
+      </header>
+
+      <ol class="deck">
+        {
+          c.manager.screens.map((screen, i) => (
+            <li class="deck__card" style={`--n:${i}`}>
+              <div class="deck__copy">
+                <span class="deck__no" aria-hidden="true">{i + 1}/{c.manager.screens.length}</span>
+                <h3 class="display display-m">{screen.title}</h3>
+                <p>{screen.text}</p>
+              </div>
+              <div class="deck__screen" role="region" aria-label={screen.title} tabindex="0">
+                <Image src={managerScreens[i]} alt={screen.alt} widths={[720, 1080, 1440, 2160]} sizes="(max-width: 900px) 640px, 820px" loading="lazy" />
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ────────────────────────── 08 Rules engine ───────────────────── -->
+  <section class="section chapter" id="rules">
+    <div class="container">
+      <header class="chapter__head">
+        <span class="chapter__no" data-reveal>{no(7)}</span>
+        <h2 class="display display-l" data-reveal style="--i:1" set:html={fmt(c.rules.title)} />
+        <p class="lead" data-reveal style="--i:2">{c.rules.lead}</p>
+      </header>
+      <ul class="trio">
+        {
+          c.rules.items.map((rule, i) => (
+            <li class="rule card" data-reveal style={`--i:${i % 3}`}>
+              <span class="rule__icon" aria-hidden="true">
+                <Icon name="shield" size={22} />
+              </span>
+              <h3 class="display figure">{rule.value}</h3>
+              <p>{rule.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 09 Design system ───────────────────── -->
+  <section class="section chapter" id="system">
+    <div class="container">
+      <header class="chapter__head">
+        <span class="chapter__no" data-reveal>{no(8)}</span>
+        <h2 class="display display-l" data-reveal style="--i:1" set:html={fmt(c.system.title)} />
+        <p class="lead" data-reveal style="--i:2">{c.system.lead}</p>
+      </header>
+
+      <div class="sys">
+        <section class="sys__logo" data-reveal>
+          <h3 class="label">{c.system.logoTitle}</h3>
+          <PlanklarMark size={168} class="pk-mark--draw" />
+          <p>{c.system.logoNote}</p>
+        </section>
+
+        <section class="card sys__colors" data-reveal style="--i:1">
+          <h3 class="label">{c.system.colorsTitle}</h3>
+          <ul>
+            {
+              planklarColors.map((color) => (
+                <li style={`background:${color.hex}; color:${color.ink}`}>
+                  <b>{c.system.colors[color.key]}</b>
+                  {color.hex}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="card sys__type" data-reveal style="--i:1">
+          <h3 class="label">{c.system.typeTitle}</h3>
+          <p class="sys__specimen" aria-hidden="true"><b>7:00</b>–13:00</p>
+          <p>{c.system.typeNote}</p>
+        </section>
+
+        <section class="sys__dark" data-reveal>
+          <div>
+            <h3 class="label">{c.system.darkTitle}</h3>
+            <p>{c.system.darkNote}</p>
+          </div>
+          <div class="sys__phones">
+            <Image src={start} alt={c.system.lightAlt} widths={[260, 390, 520]} sizes="220px" loading="lazy" />
+            <Image src={startDark} alt={c.system.darkAlt} widths={[260, 390, 520]} sizes="220px" loading="lazy" />
+          </div>
+        </section>
+      </div>
+
+      <ul class="duo">
+        {
+          c.system.details.map((item, i) => (
+            <li class="card" data-reveal style={`--i:${i % 2}`}>
+              <h3 class="card-title">{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── 10 Results ───────────────────────── -->
+  <section class="section chapter" id="results">
+    <div class="container">
+      <header class="chapter__head">
+        <span class="chapter__no" data-reveal>{no(9)}</span>
+        <h2 class="display display-l" data-reveal style="--i:1" set:html={fmt(c.results.title)} />
+        <p class="lead" data-reveal style="--i:2">{c.results.lead}</p>
+      </header>
+
+      <h3 class="label" data-reveal>{c.results.targetsTitle}</h3>
+      <ul class="trio">
+        {
+          c.results.targets.map((target, i) => (
+            <li class="target" data-reveal style={`--i:${i}`}>
+              <p class="display figure">{target.value}</p>
+              <p>{target.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="sub">
+        <h3 class="display display-m" data-reveal set:html={fmt(c.results.learnedTitle)} />
+      </div>
+      <ul class="duo">
+        {
+          c.results.learned.map((item, i) => (
+            <li class="card" data-reveal style={`--i:${i % 2}`}>
+              <h4 class="card-title">{item.title}</h4>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="next explore" data-reveal="scale">
+        <div class="explore__head">
+          <h3 class="display display-m">{c.results.exploreTitle}</h3>
+          <p>{c.results.exploreLead}</p>
+        </div>
+        <ul class="explore__flows">
+          {
+            c.results.flows.map((flow) => (
+              <li>
+                <a href={links[flow.key as 'sandra' | 'jonas' | 'katrin']} target="_blank" rel="noopener noreferrer">
+                  <span class="explore__play">
+                    <Icon name="play" size={18} />
+                  </span>
+                  <span>
+                    <b>{flow.title}</b>
+                    {flow.text}
+                    <span class="sr-only"> ({c.newTab})</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="explore__files">
+          {
+            c.results.files.map((file) => (
+              <li>
+                <a href={links[file.key as keyof typeof fileIcons]} target="_blank" rel="noopener noreferrer">
+                  <Icon name={fileIcons[file.key as keyof typeof fileIcons]} size={20} />
+                  <span>
+                    <b>{file.title}</b>
+                    {file.text}
+                    <span class="sr-only"> ({c.newTab})</span>
+                  </span>
+                  <Icon name="arrow-up-right" size={18} class="explore__out" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="outro">
+        <p>{c.results.disclaimer}</p>
+        <a class="btn btn-primary" href={localePath(lang, 'tebeto')}>
+          {t.case.nextCase}: {t.work.projects.tebeto.name}
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ── Hero ───────────────────────────────────────────────────────── */
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Lexend Variable', var(--font-body);
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .wordmark b {
+    font-weight: 600;
+  }
+  .hero-title {
+    font-size: clamp(2.05rem, 4vw, 3.4rem);
+  }
+  .stage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    background: var(--case-stage);
+    box-shadow: var(--shadow-2);
+    isolation: isolate;
+  }
+  /* the logo's roster grid, blown up; four shifts light up as covered */
+  .stage__grid {
+    position: absolute;
+    inset: 4%;
+    z-index: -1;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3%;
+  }
+  .stage__grid i {
+    aspect-ratio: 1;
+    border-radius: 24%;
+    background: rgb(255 255 255 / 0.07);
+  }
+  .stage__grid i.on {
+    background: var(--lime);
+    opacity: 0.9;
+  }
+  .stage :global(img) {
+    position: absolute;
+    height: auto;
+    filter: drop-shadow(0 26px 34px rgb(20 10 70 / 0.45));
+  }
+  .stage :global(.stage__side) {
+    width: 33%;
+    top: 24%;
+  }
+  .stage :global(.stage__side--l) {
+    left: 5%;
+  }
+  .stage :global(.stage__side--r) {
+    right: 5%;
+  }
+  .stage :global(.stage__main) {
+    width: 41%;
+    left: 29.5%;
+    top: 9%;
+    transform: translateY(var(--py, 0));
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px clamp(16px, 3vw, 40px);
+    margin-top: clamp(24px, 3.4vw, 40px);
+    padding: clamp(24px, 3.4vw, 40px);
+    border-radius: var(--r-l);
+    background-image: radial-gradient(60% 160% at 100% 0%, rgb(91 67 214 / 0.65), transparent 70%);
+  }
+  .numbers > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .numbers dd {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1;
+    color: var(--lime);
+  }
+  .numbers dt {
+    max-width: 24ch;
+    line-height: 1.4;
+    color: var(--on-dusk-muted);
+  }
+
+  /* ── Shared bits ────────────────────────────────────────────────── */
+  .card > p:not([class]),
+  .target > p:not([class]),
+  .round > p:not([class]) {
+    color: var(--ink-muted);
+    text-wrap: pretty;
+  }
+  .card-title {
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-stretch: 92%;
+    font-weight: 620;
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .figure {
+    margin-bottom: 12px;
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    color: var(--accent);
+  }
+  .quad,
+  .trio,
+  .duo {
+    display: grid;
+    gap: 16px;
+  }
+  .quad {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .duo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .tag--final {
+    background: var(--lime);
+    color: var(--lime-ink);
+  }
+  .more {
+    margin-top: 22px;
+  }
+  .more .text-link {
+    display: inline;
+  }
+  .sub--first {
+    margin-top: 0;
+  }
+  .sub--row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .sub--row > div {
+    display: grid;
+    gap: 12px;
+  }
+
+  /* ── Problem ────────────────────────────────────────────────────── */
+  .problem {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+  .problem__today {
+    display: grid;
+    gap: 16px;
+  }
+  .problem__quotes {
+    display: grid;
+    gap: clamp(26px, 3.4vw, 40px);
+  }
+  .voice {
+    padding-left: clamp(18px, 2.4vw, 28px);
+    border-left: 3px solid;
+    border-image: var(--grad) 1;
+  }
+  .voice blockquote p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1.22;
+    text-wrap: pretty;
+  }
+  .voice figcaption {
+    display: grid;
+    gap: 2px;
+    margin-top: 12px;
+    color: var(--ink-muted);
+  }
+  .voice cite {
+    font-style: normal;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  /* ── Affinity map ───────────────────────────────────────────────── */
+  .note {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: var(--apricot);
+  }
+  .note--manager {
+    background: #7c68da;
+  }
+  .note--note {
+    background: #5aa3c4;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .theme {
+    display: grid;
+    align-content: space-between;
+    gap: 18px;
+    padding: 20px 22px;
+    border-radius: var(--r-m);
+  }
+  .theme h4 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .theme__notes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .theme__notes b {
+    margin-left: auto;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  /* ── Insights ───────────────────────────────────────────────────── */
+  .statement {
+    padding: clamp(26px, 4.4vw, 56px);
+    border-radius: var(--r-l);
+    background-image: radial-gradient(70% 160% at 0% 100%, rgb(91 67 214 / 0.6), transparent 70%);
+    font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+    line-height: 1.38;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+  }
+  .statement :global(strong) {
+    font-weight: 600;
+    color: var(--lime);
+  }
+  .insights {
+    margin-top: clamp(16px, 2.4vw, 28px);
+  }
+  .insight {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 8px clamp(16px, 3vw, 40px);
+    align-items: baseline;
+    padding-block: clamp(18px, 2.2vw, 26px);
+    border-bottom: 1px solid var(--line);
+  }
+  .insight:last-child {
+    border-bottom: 0;
+  }
+  .insight__no {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .insight h3 {
+    font-family: var(--font-display);
+    font-stretch: 92%;
+    font-weight: 620;
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .insight p {
+    color: var(--ink-muted);
+    text-wrap: pretty;
+  }
+  .insight p span {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .persona {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+  .persona h4 em {
+    display: block;
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Lexend Variable', var(--font-body);
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+  .avatar--1 {
+    background: var(--lime);
+    color: var(--lime-ink);
+  }
+  .avatar--2 {
+    background: var(--dusk);
+  }
+  .persona__role {
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .persona__basis {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  /* ── Matrix + scope ─────────────────────────────────────────────── */
+  .matrix {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .quadrant {
+    padding: clamp(20px, 2.6vw, 30px);
+    border-radius: var(--r-l);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .quadrant h4 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+    margin-bottom: 18px;
+    font-family: var(--font-display);
+    font-stretch: 92%;
+    font-weight: 620;
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+  .quadrant h4 span {
+    font-family: var(--font-body);
+    font-stretch: normal;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink-muted);
+  }
+  .quadrant .chip-list {
+    gap: 8px;
+  }
+  .quadrant--0 {
+    background: color-mix(in srgb, #d4f55a 22%, var(--surface));
+  }
+  .quadrant--1 {
+    background: color-mix(in srgb, #6c56dc 15%, var(--surface));
+  }
+  .quadrant--2,
+  .quadrant--3 {
+    border-style: dashed;
+    background: transparent;
+  }
+  .quadrant--2 .chip,
+  .quadrant--3 .chip {
+    background: transparent;
+    color: var(--ink-muted);
+  }
+  .chip--mvp {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .chip--mvp::after {
+    content: 'MVP';
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--lime-ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .trio--scope {
+    margin-top: 16px;
+  }
+
+  /* ── Swim lanes ─────────────────────────────────────────────────── */
+  .lanes {
+    position: relative;
+    display: grid;
+    --label: 92px;
+    --row-h: 124px;
+  }
+  .lanes__bg {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-rows: repeat(4, var(--row-h));
+  }
+  .lanes__bg span {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-top: 1px dashed var(--line-strong);
+  }
+  .lanes__bg span:first-child {
+    border-top: 0;
+  }
+  .lanes__path {
+    grid-area: 1 / 1;
+    width: calc(100% - var(--label));
+    height: calc(var(--row-h) * 4);
+    margin-left: var(--label);
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .lanes ol {
+    position: relative;
+    z-index: 1;
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(4, var(--row-h));
+    margin-left: var(--label);
+  }
+  .step {
+    grid-column: var(--col);
+    grid-row: var(--row);
+    align-self: center;
+    margin-inline: 4px;
+    padding: 12px 6px;
+    border-radius: 16px;
+    border: 1.5px solid rgb(76 53 196 / 0.32);
+    background: var(--surface-2);
+    font-size: 0.86rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .step--app {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .step:last-child {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--lime-ink);
+  }
+  .step__lane {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* ── Testing ────────────────────────────────────────────────────── */
+  .round {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr) 120px;
+    gap: 14px clamp(16px, 3vw, 40px);
+    align-items: start;
+    padding-block: clamp(20px, 2.4vw, 28px);
+    border-bottom: 1px solid var(--line);
+  }
+  .round:first-child {
+    padding-top: 0;
+  }
+  .round:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .round__count {
+    display: grid;
+    text-align: right;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    line-height: 1.3;
+  }
+  .round__count b {
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .round__bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 8px;
+    background: rgb(42 37 48 / 0.09);
+    overflow: hidden;
+  }
+  .round__bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--grad-ink);
+    transform: scaleX(var(--v));
+    transform-origin: left center;
+  }
+
+  /* ── Phone screens ──────────────────────────────────────────────── */
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2.6vw, 32px);
+  }
+  .shots--3 {
+    grid-template-columns: repeat(3, minmax(0, 270px));
+    justify-content: space-between;
+  }
+  .shot {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+  }
+  .shot :global(img) {
+    width: 100%;
+    max-width: 270px;
+    filter: drop-shadow(0 18px 26px rgb(42 37 48 / 0.2));
+    transition: translate 0.6s var(--ease-out);
+  }
+  .shot:hover :global(img) {
+    translate: 0 -6px;
+  }
+  .shot figcaption p {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    text-wrap: pretty;
+  }
+  .on-dusk .shot figcaption p {
+    color: var(--on-dusk-muted);
+  }
+  .shot h4 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
+  }
+  .shot h4 span {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--lime);
+  }
+  .band {
+    width: min(1256px, 100% - 28px);
+    margin-inline: auto;
+    padding: clamp(28px, 4.4vw, 60px);
+    border-radius: var(--r-xl);
+    background-image:
+      radial-gradient(50% 34% at 100% 0%, rgb(91 67 214 / 0.55), transparent 70%),
+      radial-gradient(50% 30% at 0% 100%, rgb(201 120 138 / 0.22), transparent 70%);
+  }
+  .band .chapter__head {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .band .chapter__no {
+    color: var(--lime);
+  }
+  .staff-flow + .staff-flow {
+    margin-top: clamp(40px, 5vw, 68px);
+  }
+  .staff-flow h3 {
+    margin-bottom: clamp(20px, 2.6vw, 30px);
+  }
+
+  /* ── Manager deck: cards stack while scrolling ──────────────────── */
+  .swipe-hint {
+    display: none;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+  .deck {
+    display: grid;
+    gap: 20px;
+  }
+  .deck__card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 40px);
+    padding: clamp(18px, 2.4vw, 28px);
+    border-radius: var(--r-l);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 -14px 34px -26px rgb(42 37 48 / 0.4);
+  }
+  .deck__copy {
+    display: grid;
+    align-content: center;
+    gap: 14px;
+    padding-left: clamp(0px, 0.8vw, 12px);
+  }
+  .deck__copy p {
+    color: var(--ink-muted);
+    text-wrap: pretty;
+  }
+  .deck__no {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .deck__screen {
+    border-radius: 18px;
+  }
+  .deck__screen :global(img) {
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  @media (min-width: 901px) and (min-height: 680px) {
+    .deck__card {
+      position: sticky;
+      top: calc(var(--header-h) + 30px + var(--n) * 12px);
+    }
+  }
+
+  /* ── Rules ──────────────────────────────────────────────────────── */
+  .rule {
+    position: relative;
+  }
+  .rule__icon {
+    position: absolute;
+    top: clamp(22px, 3vw, 34px);
+    right: clamp(22px, 3vw, 34px);
+    color: var(--accent);
+  }
+  .rule .figure {
+    padding-right: 36px;
+  }
+
+  /* ── Design system ──────────────────────────────────────────────── */
+  .sys {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .sys > section {
+    border-radius: var(--r-l);
+    padding: clamp(22px, 3vw, 36px);
+  }
+  .sys__logo {
+    grid-column: span 4;
+    grid-row: span 2;
+    display: grid;
+    align-content: space-between;
+    justify-items: start;
+    gap: 24px;
+    background: var(--case-panel);
+    color: var(--case-panel-muted);
+  }
+  .sys__logo .label,
+  .sys__dark .label {
+    margin-bottom: 0;
+    color: inherit;
+  }
+  .sys__logo :global(.pk-mark) {
+    justify-self: center;
+    filter: drop-shadow(0 20px 30px rgb(20 10 70 / 0.5));
+  }
+  .sys__colors {
+    grid-column: span 8;
+  }
+  .sys__colors ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sys__colors li {
+    display: grid;
+    align-content: end;
+    min-height: 124px;
+    padding: 14px;
+    border-radius: 18px;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .sys__colors b {
+    font-size: 1rem;
+  }
+  .sys__type {
+    grid-column: span 3;
+  }
+  .sys__specimen {
+    margin-bottom: 14px;
+    font-family: 'Lexend Variable', var(--font-body);
+    font-weight: 300;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .sys__specimen b {
+    font-weight: 600;
+  }
+  .sys__dark {
+    grid-column: span 5;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 20px;
+    height: 250px;
+    background: linear-gradient(100deg, var(--surface) 68%, var(--dusk) 68.2%) border-box;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .sys__dark p {
+    margin-top: 12px;
+    color: var(--ink-muted);
+  }
+  .sys__dark .label {
+    color: var(--ink-muted);
+  }
+  .sys__phones {
+    display: flex;
+    gap: 14px;
+  }
+  .sys__phones :global(img) {
+    flex: 1;
+    min-width: 0;
+    align-self: flex-start;
+    filter: drop-shadow(0 14px 20px rgb(42 37 48 / 0.3));
+  }
+
+  /* ── Results ────────────────────────────────────────────────────── */
+  .target {
+    padding-top: 18px;
+    border-top: 3px solid;
+    border-image: var(--grad-ink) 1;
+  }
+  .explore {
+    display: grid;
+    gap: clamp(22px, 3vw, 34px);
+  }
+  .explore ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .explore a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    min-height: 64px;
+    line-height: 1.35;
+    color: var(--case-panel-muted);
+    transition: background-color var(--dur) var(--ease-out);
+  }
+  .explore b {
+    display: block;
+    font-weight: 600;
+    color: #fff;
+  }
+  .explore__flows a {
+    padding: 20px;
+    border-radius: 22px;
+    background: rgb(255 255 255 / 0.1);
+  }
+  .explore__flows a:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+  .explore__flows b {
+    font-size: 1.2rem;
+  }
+  .explore__play {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--lime-ink);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .explore__flows a:hover .explore__play {
+    transform: scale(1.08);
+  }
+  .explore__files a {
+    padding: 14px 6px;
+    border-top: 1px solid rgb(255 255 255 / 0.22);
+  }
+  .explore__files a:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+  .explore__files :global(svg) {
+    flex: none;
+  }
+  .explore__files :global(.explore__out) {
+    margin-left: auto;
+  }
+  .outro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+    margin-top: clamp(24px, 3vw, 36px);
+  }
+  .outro p {
+    max-width: 62ch;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+  }
+
+  /* ── Motion ─────────────────────────────────────────────────────── */
+  @media (prefers-reduced-motion: no-preference) {
+    .stage__grid i.on {
+      animation: shift-on 0.7s var(--ease-out) backwards;
+    }
+    .stage__grid i.on:nth-child(8) {
+      animation-delay: 0.9s;
+    }
+    .stage__grid i.on:nth-child(2) {
+      animation-delay: 1.05s;
+    }
+    .stage__grid i.on:nth-child(6) {
+      animation-delay: 1.2s;
+    }
+    .stage__grid i.on:nth-child(14) {
+      animation-delay: 1.35s;
+    }
+    @keyframes shift-on {
+      from {
+        background: rgb(255 255 255 / 0.07);
+        transform: scale(0.8);
+      }
+    }
+    :global(html.js) [data-reveal] .theme__notes i,
+    :global(html.js) [data-reveal].theme .theme__notes i {
+      opacity: 0;
+      transform: translateY(10px) rotate(-12deg);
+      transition:
+        opacity 0.4s ease,
+        transform 0.6s var(--ease-out);
+      transition-delay: calc(180ms + var(--n) * 45ms);
+    }
+    :global(html.js) [data-reveal].theme.is-in .theme__notes i {
+      opacity: 1;
+      transform: none;
+    }
+    :global(html.js) .lanes[data-reveal] .lanes__path {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.9s var(--ease-in-out) 0.25s;
+    }
+    :global(html.js) .lanes[data-reveal].is-in .lanes__path {
+      clip-path: inset(0);
+    }
+    :global(html.js) .lanes[data-reveal] .step {
+      opacity: 0;
+      transform: scale(0.92);
+      transition:
+        opacity 0.5s ease,
+        transform 0.6s var(--ease-out);
+      transition-delay: calc(250ms + var(--n) * 230ms);
+    }
+    :global(html.js) .lanes[data-reveal].is-in .step {
+      opacity: 1;
+      transform: none;
+    }
+    :global(html.js) .round[data-reveal] .round__bar i {
+      transform: scaleX(0);
+      transition: transform 1.1s var(--ease-out) 0.25s;
+    }
+    :global(html.js) .round[data-reveal].is-in .round__bar i {
+      transform: scaleX(var(--v));
+    }
+    :global(html.js) .sys__logo[data-reveal] :global(.pk-mark__on) {
+      fill: rgb(255 255 255 / 0.22);
+      transition: fill 0.5s ease;
+      transition-delay: calc(500ms + var(--n) * 170ms);
+    }
+    :global(html.js) .sys__logo[data-reveal].is-in :global(.pk-mark__on) {
+      fill: #d4f55a;
+    }
+  }
+
+  /* ── Responsive ─────────────────────────────────────────────────── */
+  @media (max-width: 1080px) {
+    .sys__logo {
+      grid-column: span 5;
+    }
+    .sys__colors {
+      grid-column: span 7;
+    }
+    .sys__colors ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sys__type {
+      grid-column: span 7;
+    }
+    .sys__dark {
+      grid-column: 1 / -1;
+    }
+    /* lanes become a plain vertical list */
+    .lanes {
+      display: block;
+    }
+    .lanes__bg,
+    .lanes__path {
+      display: none;
+    }
+    .lanes ol {
+      display: grid;
+      grid-template: none;
+      gap: 10px;
+      margin-left: 0;
+    }
+    .step {
+      grid-column: 1;
+      grid-row: auto;
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 12px;
+      margin-inline: 0;
+      padding: 14px 18px;
+      font-size: 1rem;
+      text-align: left;
+      text-wrap: pretty;
+    }
+    .step__lane {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      font-weight: 700;
+    }
+  }
+  @media (max-width: 900px) {
+    .problem,
+    .trio,
+    .deck__card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .quad,
+    .numbers,
+    .themes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sub--row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .shots {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 230px;
+      justify-content: start;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 4px var(--gutter) 22px;
+    }
+    .band .shots {
+      margin-inline: calc(clamp(28px, 4.4vw, 60px) * -1);
+      padding-inline: clamp(28px, 4.4vw, 60px);
+      scrollbar-color: var(--on-dusk-line) transparent;
+    }
+    .shot {
+      scroll-snap-align: center;
+    }
+    .swipe-hint {
+      display: block;
+    }
+    .deck__screen {
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .deck__screen :global(img) {
+      width: 640px;
+      max-width: none;
+    }
+    .explore ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .explore__files {
+      gap: 0 !important;
+    }
+  }
+  @media (max-width: 620px) {
+    .duo,
+    .matrix,
+    .themes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .insight {
+      grid-template-columns: 34px minmax(0, 1fr);
+    }
+    .insight p {
+      grid-column: 2;
+    }
+    .round {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .round > p:not([class]) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .sys > section {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .sys__dark {
+      grid-template-columns: minmax(0, 1fr);
+      height: auto;
+      max-height: 460px;
+      background: var(--surface);
+    }
+  }
+</style>
