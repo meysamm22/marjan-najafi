@@ -6,8 +6,9 @@ export const profile = {
 };
 
 // Figma links. Every file has to stay on "Anyone with the link can view".
+// Prototypes open with the flow list visible, so visitors can switch flows.
 const proto = (key: string, name: string, node: string, page: string) =>
-  `https://www.figma.com/proto/${key}/${name}?node-id=${node}&starting-point-node-id=${node.replace('-', '%3A')}&page-id=${page.replace('-', '%3A')}&scaling=scale-down&hide-ui=1`;
+  `https://www.figma.com/proto/${key}/${name}?node-id=${node}&starting-point-node-id=${node.replace('-', '%3A')}&page-id=${page.replace('-', '%3A')}&scaling=scale-down&show-proto-sidebar=1`;
 
 const TEBETO = 'uhbUNrZsGehHWuPvrALoX5';
 const PLANKLAR = 'c88SQQHWysxtg976cCxTjs';
@@ -17,12 +18,26 @@ export const figma = {
     file: `https://www.figma.com/design/${TEBETO}/Tebeto?node-id=110-11422`,
   },
   planklar: {
-    sandra: proto(PLANKLAR, 'Planklar', '52-287', '52-286'),
-    jonas: proto(PLANKLAR, 'Planklar', '55-629', '52-286'),
-    katrin: proto(PLANKLAR, 'Planklar', '57-1030', '52-286'),
-    file: `https://www.figma.com/design/${PLANKLAR}/Planklar?node-id=52-286`,
-    handoff: `https://www.figma.com/design/${PLANKLAR}/Planklar?node-id=121-1746`,
-    board: 'https://www.figma.com/board/frIaCDLuvqMEejxLA69Hjo/Planklar',
+    // every flow of the hi-fi prototype
+    flows: {
+      cover: proto(PLANKLAR, 'Planklar', '52-287', '52-286'),
+      take: proto(PLANKLAR, 'Planklar', '55-629', '52-286'),
+      roster: proto(PLANKLAR, 'Planklar', '56-1061', '52-286'),
+      hours: proto(PLANKLAR, 'Planklar', '56-947', '52-286'),
+      confirm: proto(PLANKLAR, 'Planklar', '60-2416', '52-286'),
+      decide: proto(PLANKLAR, 'Planklar', '57-1030', '52-286'),
+      change: proto(PLANKLAR, 'Planklar', '110-2465', '52-286'),
+      plan: proto(PLANKLAR, 'Planklar', '129-3198', '52-286'),
+      history: proto(PLANKLAR, 'Planklar', '132-3309', '52-286'),
+    },
+    files: {
+      file: `https://www.figma.com/design/${PLANKLAR}/Planklar?node-id=52-286`,
+      details: `https://www.figma.com/design/${PLANKLAR}/Planklar?node-id=88-160`,
+      system: `https://www.figma.com/design/${PLANKLAR}/Planklar?node-id=49-160`,
+      wireframes: proto(PLANKLAR, 'Planklar', '37-547', '34-160'),
+      board: 'https://www.figma.com/board/frIaCDLuvqMEejxLA69Hjo/Planklar',
+      handoff: `https://www.figma.com/design/${PLANKLAR}/Planklar?node-id=121-1746`,
+    },
   },
 };
 

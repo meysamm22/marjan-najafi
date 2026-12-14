@@ -1216,39 +1216,86 @@
         }
       ],
       "exploreTitle": "Selbst ausprobieren",
-      "exploreLead": "Erlebe denselben Tausch aus drei Perspektiven, oder schau hinter die Kulissen.",
+      "exploreLead": "Klick dich Flow für Flow durch das ganze Produkt. Am Computer wechselst du auch über die Liste links in Figma zwischen allen Flows.",
+      "flowsTitle": "Prototyp: alle neun Flows",
+      "filesTitle": "Alle Design-Dateien",
       "flows": [
         {
-          "key": "sandra",
-          "title": "Sandra",
-          "text": "Vertretung für eine Schicht finden"
+          "key": "cover",
+          "title": "Vertretung finden",
+          "text": "Sandra · Handy"
         },
         {
-          "key": "jonas",
-          "title": "Jonas",
-          "text": "Eine offene Schicht übernehmen"
+          "key": "take",
+          "title": "Offene Schicht übernehmen",
+          "text": "Jonas · Handy"
         },
         {
-          "key": "katrin",
-          "title": "Katrin",
-          "text": "Am Computer entscheiden und planen"
+          "key": "roster",
+          "title": "Dienstplan und Wunschfrei",
+          "text": "Team · Handy"
+        },
+        {
+          "key": "hours",
+          "title": "Stunden und Verlauf",
+          "text": "Team · Handy"
+        },
+        {
+          "key": "confirm",
+          "title": "Tausch bestätigen",
+          "text": "Katrin · Handy"
+        },
+        {
+          "key": "decide",
+          "title": "Über Tausche entscheiden",
+          "text": "Katrin · Computer"
+        },
+        {
+          "key": "change",
+          "title": "Diese Woche ändern",
+          "text": "Katrin · Computer"
+        },
+        {
+          "key": "plan",
+          "title": "Nächste Woche planen",
+          "text": "Katrin · Computer"
+        },
+        {
+          "key": "history",
+          "title": "Verlauf prüfen",
+          "text": "Katrin · Computer"
         }
       ],
       "files": [
         {
           "key": "file",
-          "title": "Design-Datei",
-          "text": "Alle Hi-Fi-Screens in Figma"
+          "title": "Hi-Fi-Screens",
+          "text": "Die ganze App und das Planungstool"
+        },
+        {
+          "key": "details",
+          "title": "Detail-Screens",
+          "text": "Dark Mode, Widgets und Zustände"
+        },
+        {
+          "key": "system",
+          "title": "Design System",
+          "text": "Farben, Schrift und Komponenten"
+        },
+        {
+          "key": "wireframes",
+          "title": "Wireframe-Prototyp",
+          "text": "Lo-Fi, nach dem ersten Test"
         },
         {
           "key": "board",
           "title": "Research-Board",
-          "text": "Interviews, Erkenntnisse und Flows in FigJam"
+          "text": "Interviews, Erkenntnisse und Flows"
         },
         {
           "key": "handoff",
           "title": "Handoff-Seite",
-          "text": "Regeln, Sonderfälle und Specs für die Entwicklung"
+          "text": "Regeln und Specs für die Entwicklung"
         }
       ],
       "disclaimer": "Planklar ist ein Portfolio-Konzept. Interviews und Tests fanden mit echten Mitarbeitenden statt, alle Teilnehmenden sind anonym (P1 bis P8)."

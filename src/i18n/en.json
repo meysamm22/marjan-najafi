@@ -1215,39 +1215,86 @@
         }
       ],
       "exploreTitle": "See it for yourself",
-      "exploreLead": "Walk through the same swap from three sides, or look behind the scenes.",
+      "exploreLead": "Click through the whole product, flow by flow. On a computer, the list on the left in Figma also switches between all flows.",
+      "flowsTitle": "Prototype: all nine flows",
+      "filesTitle": "All design files",
       "flows": [
         {
-          "key": "sandra",
-          "title": "Sandra",
-          "text": "Find cover for a shift"
+          "key": "cover",
+          "title": "Find cover",
+          "text": "Sandra · phone"
         },
         {
-          "key": "jonas",
-          "title": "Jonas",
-          "text": "Take an open shift"
+          "key": "take",
+          "title": "Take an open shift",
+          "text": "Jonas · phone"
         },
         {
-          "key": "katrin",
-          "title": "Katrin",
-          "text": "Decide and plan on the computer"
+          "key": "roster",
+          "title": "Roster and days off",
+          "text": "Staff · phone"
+        },
+        {
+          "key": "hours",
+          "title": "Hours and history",
+          "text": "Staff · phone"
+        },
+        {
+          "key": "confirm",
+          "title": "Confirm a swap",
+          "text": "Katrin · phone"
+        },
+        {
+          "key": "decide",
+          "title": "Decide on swaps",
+          "text": "Katrin · computer"
+        },
+        {
+          "key": "change",
+          "title": "Change this week",
+          "text": "Katrin · computer"
+        },
+        {
+          "key": "plan",
+          "title": "Plan next week",
+          "text": "Katrin · computer"
+        },
+        {
+          "key": "history",
+          "title": "Check the history",
+          "text": "Katrin · computer"
         }
       ],
       "files": [
         {
           "key": "file",
-          "title": "Design file",
-          "text": "All hi-fi screens in Figma"
+          "title": "Hi-fi screens",
+          "text": "The full app and manager tool"
+        },
+        {
+          "key": "details",
+          "title": "Detail screens",
+          "text": "Dark mode, widgets and states"
+        },
+        {
+          "key": "system",
+          "title": "Design system",
+          "text": "Colours, type and components"
+        },
+        {
+          "key": "wireframes",
+          "title": "Wireframe prototype",
+          "text": "Lo-fi, after the first test"
         },
         {
           "key": "board",
           "title": "Research board",
-          "text": "Interviews, insights and flows in FigJam"
+          "text": "Interviews, insights and flows"
         },
         {
           "key": "handoff",
           "title": "Handoff page",
-          "text": "Rules, edge cases and specs for developers"
+          "text": "Rules and specs for developers"
         }
       ],
       "disclaimer": "Planklar is a portfolio concept. Interviews and tests were done with real staff, and all participants are anonymous (P1 to P8)."
